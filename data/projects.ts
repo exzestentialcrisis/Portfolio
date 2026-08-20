@@ -133,56 +133,99 @@ export const projects: Project[] = [
       visuals: [
         {
           device: "phone",
-          alt: "Expected Alera caregiver mobile dashboard screenshot",
-          placeholder: "/projects/alera/caregiver-dashboard-mobile.png"
+          alt: "Alera caregiver home dashboard UI study",
+          src: "/projects/alera/caregiver-home-dashboard.jpg",
+          placeholder: "/projects/alera/caregiver-home-dashboard.jpg"
         },
         {
-          device: "watch",
-          alt: "Expected Alera smartwatch companion interface screenshot",
-          placeholder: "/projects/alera/smartwatch-companion.png"
+          device: "phone",
+          alt: "Alera alert detail UI study",
+          src: "/projects/alera/alert-detail.jpg",
+          placeholder: "/projects/alera/alert-detail.jpg"
         }
       ]
     },
     media: [
       {
-        type: "video",
-        alt: "Expected Alera product demo video",
-        title: "Product demo",
-        orientation: "landscape",
-        device: "none",
-        placeholder: "/projects/alera/demo.mp4"
-      },
-      {
         type: "image",
-        alt: "Expected Alera caregiver dashboard screenshot",
+        src: "/projects/alera/caregiver-home-dashboard.jpg",
+        alt: "Alera caregiver home dashboard UI study",
         title: "Caregiver dashboard",
+        caption: "A caregiver-facing overview combining patient status, active alerts, vital summaries, and daily insights.",
         orientation: "portrait",
-        device: "phone",
-        placeholder: "/projects/alera/dashboard.png"
+        device: "phone"
       },
       {
         type: "image",
-        alt: "Expected Alera alerts interface screenshot",
-        title: "Alerts interface",
+        src: "/projects/alera/people-list.jpg",
+        alt: "Alera people list UI study",
+        title: "People under care",
+        caption: "A compact patient list surfaces health status, active alerts, reminders, and connected-device battery levels.",
         orientation: "portrait",
-        device: "phone",
-        placeholder: "/projects/alera/alerts.png"
+        device: "phone"
       },
       {
         type: "image",
-        alt: "Expected Alera patient detail screenshot",
-        title: "Patient detail",
+        src: "/projects/alera/patient-overview.jpg",
+        alt: "Alera patient overview UI study",
+        title: "Patient overview",
+        caption: "The patient view brings monitoring status, care risk, device connectivity, and recent alerts into one screen.",
         orientation: "portrait",
-        device: "phone",
-        placeholder: "/projects/alera/patient-detail.png"
+        device: "phone"
       },
       {
         type: "image",
-        alt: "Expected Alera reminders interface screenshot",
-        title: "Reminders interface",
+        src: "/projects/alera/patient-vitals-overview.jpg",
+        alt: "Alera patient vitals UI study",
+        title: "Vitals at a glance",
+        caption: "Heart rate, SpO₂, activity, alert history, and reminders are grouped into caregiver-friendly cards.",
         orientation: "portrait",
-        device: "phone",
-        placeholder: "/projects/alera/reminders.png"
+        device: "phone"
+      },
+      {
+        type: "image",
+        src: "/projects/alera/alerts-list.jpg",
+        alt: "Alera alerts list UI study",
+        title: "Alert center",
+        caption: "Active and historical alerts are organized by type and severity for quick caregiver review.",
+        orientation: "portrait",
+        device: "phone"
+      },
+      {
+        type: "image",
+        src: "/projects/alera/alert-detail.jpg",
+        alt: "Alera high heart rate alert detail UI study",
+        title: "Alert details",
+        caption: "A warning view explains the reading, threshold, duration, current context, and connected monitoring devices.",
+        orientation: "portrait",
+        device: "phone"
+      },
+      {
+        type: "image",
+        src: "/projects/alera/alert-detail-timeline.jpg",
+        alt: "Alera alert timeline and actions UI study",
+        title: "Alert timeline and actions",
+        caption: "The detailed alert flow records timeline context and gives caregivers direct acknowledge, resolve, call, and message actions.",
+        orientation: "portrait",
+        device: "phone"
+      },
+      {
+        type: "image",
+        src: "/projects/alera/patient-reminders.jpg",
+        alt: "Alera patient reminders UI study",
+        title: "Care reminders",
+        caption: "Missed and upcoming care tasks are presented with quick actions for follow-up and resolution.",
+        orientation: "portrait",
+        device: "phone"
+      },
+      {
+        type: "image",
+        src: "/projects/alera/caregiver-insights-reminders.jpg",
+        alt: "Alera caregiver insights and reminders UI study",
+        title: "Daily insights",
+        caption: "Daily summaries combine trends, activity, missed medication, sleep observations, and upcoming monitoring reminders.",
+        orientation: "portrait",
+        device: "phone"
       }
     ],
     relatedProject: {
@@ -190,6 +233,13 @@ export const projects: Project[] = [
       label: "Evolved from PulsePal",
       description: "PulsePal was the earlier competition-stage prototype whose core healthcare concept evolved into Alera as a capstone software product."
     },
+    links: [
+      {
+        label: "Open Alera Figma UI study",
+        href: "https://www.figma.com/design/biePwqVocjqt927LqrXMS2/Alera---Digital-Health-Monitor?node-id=34-212&t=oLkON4Fnd4gmJyEA-0",
+        kind: "other"
+      }
+    ],
     highlights: [
       "Designed alert rules for heart rate, SpO₂, inactivity, falls, and device status.",
       "Created caregiver workflows, patient dashboards, and reminder escalation logic.",
@@ -228,7 +278,152 @@ export const projects: Project[] = [
     accent: "RX",
     status: "proof-of-concept",
     statusLabel: "Award-Winning Proof of Concept",
-    awardLabels: ["🏆 Ai.DEAS FOR IMPACT CHAMPION", "4TH PLACE — 2024 PSC 9 REGION VII"],
+    awardLabels: [
+      "🏆 AI.DEAS FOR IMPACT CHAMPION",
+      "4TH PLACE — 2024 PSC 9 REGION VII",
+      "BEST PITCH PRESENTER — 2024 PSC 9 REGION VII"
+    ],
+    showcase: {
+      headline: "AI assistance designed around the radiology workflow.",
+      description: "An award-winning proof of concept proposing AI-assisted image review, prioritization, and workflow support within DICOM/PACS-oriented radiology environments.",
+      backgroundLabel: "Review · assist · prioritize",
+      visuals: [
+        {
+          device: "browser",
+          alt: "RAiDIOLOGY DICOM viewer concept with AI-assisted image selection and summary",
+          src: "/projects/raidiology/pitch-deck-cover.png",
+          placeholder: "/projects/raidiology/product-demo-ai-selection.png"
+        }
+      ]
+    },
+    media: [
+      {
+        type: "image",
+        src: "/projects/raidiology/pitch-deck-cover.png",
+        alt: "RAiDIOLOGY pitch deck cover",
+        title: "The concept",
+        caption: "The competition pitch introduced RAiDIOLOGY as an MRI viewer concept designed to assist radiologists in accelerating the reading process.",
+        orientation: "landscape",
+        device: "none"
+      },
+      {
+        type: "image",
+        src: "/projects/raidiology/problem.png",
+        alt: "RAiDIOLOGY pitch deck problem slide",
+        title: "Problem framing",
+        caption: "The proposal framed delays in diagnostic imaging and limited radiologist capacity as the healthcare workflow problem to address.",
+        orientation: "landscape",
+        device: "none"
+      },
+      {
+        type: "image",
+        src: "/projects/raidiology/solution.png",
+        alt: "RAiDIOLOGY proposed solution slide",
+        title: "Proposed solution",
+        caption: "The concept centers on faster image interpretation, reduced backlogs, and workflow support for radiologists.",
+        orientation: "landscape",
+        device: "none"
+      },
+      {
+        type: "image",
+        src: "/projects/raidiology/features.png",
+        alt: "RAiDIOLOGY feature overview",
+        title: "Core features",
+        caption: "The proposed product combines a DICOM viewer, AI-powered image analysis, data-driven insights, and workflow optimization.",
+        orientation: "landscape",
+        device: "none"
+      },
+      {
+        type: "image",
+        src: "/projects/raidiology/product-demo-dicom-viewer.png",
+        alt: "RAiDIOLOGY DICOM viewer proof-of-concept screen",
+        title: "DICOM viewer concept",
+        caption: "A product-demonstration slide showing the proposed medical-imaging viewer interface.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/raidiology/product-demo-highlight-summary.png",
+        alt: "RAiDIOLOGY proof-of-concept highlighting areas of concern with a summary",
+        title: "Areas of concern",
+        caption: "The demonstration explores highlighting areas of concern and presenting a supporting summary for review.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/raidiology/product-demo-ai-selection.png",
+        alt: "RAiDIOLOGY AI selection tool concept with selected-area summary",
+        title: "AI-assisted selection",
+        caption: "A proposed selection tool demonstrates how a radiologist could inspect a chosen region alongside an AI-generated summary.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/raidiology/target-market.png",
+        alt: "RAiDIOLOGY target market slide",
+        title: "Target users",
+        caption: "The pitch identified hospitals, private healthcare providers, radiologists, and medical professionals as its target market.",
+        orientation: "landscape",
+        device: "none"
+      },
+      {
+        type: "image",
+        src: "/projects/raidiology/competitor-analysis.png",
+        alt: "RAiDIOLOGY competitor analysis slide",
+        title: "Competitive positioning",
+        caption: "The competition materials compared the concept against other imaging and AI-assisted radiology products across workflow-oriented capabilities.",
+        orientation: "landscape",
+        device: "none"
+      },
+      {
+        type: "image",
+        src: "/projects/raidiology/business-model-canvas.png",
+        alt: "RAiDIOLOGY business model canvas",
+        title: "Business model",
+        caption: "The pitch deck also explored partners, activities, users, channels, resources, costs, and subscription-based revenue assumptions.",
+        orientation: "landscape",
+        device: "none"
+      },
+      {
+        type: "image",
+        src: "/projects/raidiology/aideas-for-impact-champion-trophy.jpg",
+        alt: "AI.DEAS for Impact 2024 Central Visayas Regional Pitching Champion trophy",
+        title: "AI.DEAS for Impact Champion",
+        caption: "RAiDIOLOGY received the Champion award at the 2024 AI.DEAS for Impact Central Visayas Regional Pitching.",
+        orientation: "portrait",
+        device: "none"
+      },
+      {
+        type: "image",
+        src: "/projects/raidiology/psc9-top-five-results.jpg",
+        alt: "Philippine Startup Challenge 9 Region VII Top 5 results showing RAiDIOLOGY in fourth place",
+        title: "PSC 9 Region VII — 4th Place",
+        caption: "The Philippine Startup Challenge 9 Region VII results placed RAiDIOLOGY fourth among the regional Top 5 finalists.",
+        orientation: "square",
+        device: "none"
+      },
+      {
+        type: "image",
+        src: "/projects/raidiology/psc9-best-pitch-presenter-certificate.jpg",
+        alt: "Certificate recognizing Zakaris RAiDIOLOGY as Best Pitch Presenter at Philippine Startup Challenge 9 Region VII",
+        title: "Best Pitch Presenter",
+        caption: "The team was also recognized as Best Pitch Presenter during the Central Visayas Philippine Startup Challenge 9 Regional Pitching Competition.",
+        orientation: "landscape",
+        device: "none"
+      },
+      {
+        type: "image",
+        src: "/projects/raidiology/team.png",
+        alt: "RAiDIOLOGY Zakaris team slide",
+        title: "Zakaris team",
+        caption: "The project was developed and pitched as a team competition entry under Zakaris.",
+        orientation: "landscape",
+        device: "none"
+      }
+    ],
     highlights: [
       "Framed the system around a concrete healthcare capacity problem.",
       "Designed the solution architecture and product positioning.",
@@ -355,7 +550,7 @@ export const projects: Project[] = [
     section: "software",
     accent: "MN",
     status: "prototype",
-    statusLabel: "Local Prototype",
+    statusLabel: "Project Prototype",
     showcase: {
       headline: "A storefront built around the details.",
       description: "A locally hosted full-stack storefront prototype with product discovery, variation-aware product pages, and a persistent database-backed basket.",
@@ -474,14 +669,14 @@ export const projects: Project[] = [
         {
           device: "browser",
           alt: "FlashBack current dashboard",
-          src: "/projects/flashback/current-dashboard.png",
+          src: "/projects/flashback/current-landing-page.png",
           placeholder: "/projects/flashback/current-dashboard.png"
         },
         {
           device: "phone",
           alt: "FlashBack current landing page",
-          src: "/projects/flashback/current-landing-page.png",
-          placeholder: "/projects/flashback/current-landing-page.png"
+          src: "/projects/flashback/mobile-landing-page.jpg",
+          placeholder: "/projects/flashback/mobile-landing-page.png"
         }
       ]
     },
@@ -606,15 +801,9 @@ export const projects: Project[] = [
       backgroundLabel: "Discover · book · manage",
       visuals: [
         {
-          device: "browser",
-          alt: "UniDoc doctor discovery interface",
-          src: "/projects/unidoc/doctor-discovery.jpg",
-          placeholder: "/projects/unidoc/doctor-discovery.jpg"
-        },
-        {
           device: "phone",
           alt: "UniDoc doctor profile interface",
-          src: "/projects/unidoc/doctor-profile.jpg",
+          src: "/projects/unidoc/doctor-discovery.jpg",
           placeholder: "/projects/unidoc/doctor-profile.jpg"
         }
       ]
@@ -840,7 +1029,19 @@ export const projects: Project[] = [
 ];
 
 export const designWork = [
-  { title: "Alera Caregiver Dashboard", type: "Healthcare dashboard", note: "Wireframes, alert states, patient views, and caregiver workflows.", image: "/design/alera-caregiver-dashboard.png", prototypeUrl: "" },
-  { title: "Mobile UI Studies", type: "Figma exploration", note: "Add your strongest mobile screens and component experiments here.", image: "/design/mobile-ui-studies.png", prototypeUrl: "" },
-  { title: "Design Systems", type: "Components", note: "Show typography, spacing, buttons, inputs, cards, and reusable patterns.", image: "/design/design-system.png", prototypeUrl: "" }
+  {
+  title: "Alera Caregiver Dashboard",
+  type: "Healthcare UI study",
+  note: "Caregiver dashboard, patient views, alert states, vitals, reminders, and monitoring workflows designed for the Alera capstone.",
+  image: "/projects/alera/caregiver-home-dashboard.jpg",
+  prototypeUrl: "https://www.figma.com/design/biePwqVocjqt927LqrXMS2/Alera---Digital-Health-Monitor?node-id=34-212&t=oLkON4Fnd4gmJyEA-0"
+},
+{
+  title: "FitFusion",
+  type: "Fitness UI study",
+  note: "A fitness-focused interface exploration designed in Figma, covering workout and wellness-oriented user flows.",
+  image: "/design/fitfusion.png",
+  prototypeUrl:
+    "https://www.figma.com/design/CbyaGI7adPpd6YJ3mpZJhm/FITFUSION?node-id=0-1&p=f&t=EUfciYi9AJbR8Wht-0"
+},  { title: "Design Systems", type: "Components", note: "Show typography, spacing, buttons, inputs, cards, and reusable patterns.", image: "/design/design-system.png", prototypeUrl: "" }
 ];

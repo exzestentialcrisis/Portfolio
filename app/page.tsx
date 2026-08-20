@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CompileTransition } from "@/components/CompileTransition";
 import { EditorHero } from "@/components/EditorHero";
@@ -31,6 +32,35 @@ function AssetPlaceholder({ path, label }: { path: string; label: string }) {
           {path}
         </span>
       </div>
+    </div>
+  );
+}
+
+function AssetImage({
+  src,
+  alt,
+  label,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  label?: string;
+  className?: string;
+}) {
+  return (
+    <div className={`relative min-h-52 overflow-hidden bg-[#101018] ${className}`}>
+      <Image
+        alt={alt}
+        className="object-cover"
+        fill
+        sizes="(max-width: 768px) 100vw, 45vw"
+        src={src}
+      />
+      {label && (
+        <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/65 px-3 py-1.5 font-mono text-[10px] font-bold tracking-[.14em] text-white uppercase backdrop-blur">
+          {label}
+        </span>
+      )}
     </div>
   );
 }
@@ -169,13 +199,18 @@ export default function Home() {
               </Link>
             </div>
             <div className="grid gap-3 bg-[#101018] p-5">
-              <AssetPlaceholder
+              <AssetImage
+                alt="RAiDIOLOGY pitch deck"
+                className="min-h-[320px]"
                 label="Pitch deck / workflow"
-                path="/projects/radiology/pitch-deck.png"
+                src="/projects/raidiology/Rai.jpg"
               />
-              <AssetPlaceholder
-                label="Certificate / event photo"
-                path="/projects/radiology/recognition.jpg"
+
+              <AssetImage
+                alt="RAiDIOLOGY AI.DEAS for Impact Champion recognition"
+                className="min-h-[320px]"
+                label="Award recognition"
+                src="/projects/raidiology/cropped-award.jpg"
               />
             </div>
           </article>
@@ -234,14 +269,42 @@ export default function Home() {
               className={`${index === 0 ? "col-span-7" : "col-span-5"} overflow-hidden rounded-2xl border border-white/10 bg-panel p-3 max-md:col-span-12`}
               key={item.title}
             >
-              <AssetPlaceholder
-                label={`${String(index + 1).padStart(2, "0")} · ${item.type}`}
-                path={item.image}
-              />
+              {item.prototypeUrl ? (
+                <Link
+                  className="group block"
+                  href={item.prototypeUrl}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <AssetImage
+                    alt={item.title}
+                    className="min-h-[300px] transition duration-300 group-hover:scale-[1.01]"
+                    label={`${String(index + 1).padStart(2, "0")} · ${item.type}`}
+                    src={item.image}
+                  />
+                </Link>
+              ) : (
+                <AssetImage
+                  alt={item.title}
+                  className="min-h-[300px]"
+                  label={`${String(index + 1).padStart(2, "0")} · ${item.type}`}
+                  src={item.image}
+                />
+              )}
+
               <figcaption className="p-4">
                 <h3 className="text-xl">{item.title}</h3>
                 <p className="text-sm text-muted">{item.note}</p>
-                {!item.prototypeUrl && (
+                {item.prototypeUrl ? (
+                  <Link
+                    className="font-mono text-[10px] text-accent"
+                    href={item.prototypeUrl}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    Open Figma prototype ↗
+                  </Link>
+                ) : (
                   <span className="font-mono text-[10px] text-accent">
                     Prototype link needed
                   </span>
