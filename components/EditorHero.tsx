@@ -201,7 +201,8 @@ export function EditorHero() {
                   View projects{" "}
                   <span className="font-mono text-xs">· npm run portfolio</span>
                 </Link>
-                <a className="action-secondary" href="/resume.pdf">
+                <a className="action-secondary" href="/resume/akina-alegre-resume.pdf"
+                    rel="noreferrer">
                   View résumé
                 </a>
                 <a

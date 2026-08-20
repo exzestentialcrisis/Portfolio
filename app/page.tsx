@@ -433,8 +433,13 @@ export default function Home() {
                   <span>open linkedin</span>
                   <strong>LinkedIn URL needed</strong>
                 </span>
-                <a className="terminal-link" href="/resume.pdf">
-                  <span>cat resume.pdf</span>
+                  <a 
+                    className="terminal-link"
+                    href="/resume/akina-alegre-resume.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <span>cat resume.pdf</span>
                   <strong>View résumé</strong>
                 </a>
               </div>
