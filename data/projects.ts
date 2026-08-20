@@ -1,3 +1,342 @@
+
+instead of the screen locking to the section, build typing out, and then the programs fading in, its just a section :<
+
+i think the carousel looks fine. you can remove the  section telling it how to run excet the changing from 15 to 20 seconds 
+
+
+Screencast_20260715_155057.webm
+File
+this is definitely not right lmao it moves when i scroll??
+
+LMAO yes, I see it now. The whole editor is literally shrinking and moving around based on scroll. That is not what you meant.
+
+You want the screen to stay visually fixed, while the content changes in timed phases:
+
+Editor is shown.
+
+build(); types over it.
+
+Editor fades out.
+
+Software carousel fades in.
+
+Carousel auto-advances every 20 seconds.
+
+The page should not zoom the editor backward, translate it, or make the user “scrub” the animation by scrolling.
+
+Use this prompt:
+
+The current transition is incorrect.
+
+The editor currently scales, moves, and changes based on scroll position. Remove that behavior.
+
+I do not want the user to scrub through the editor-to-carousel animation by scrolling.
+
+DESIRED BEHAVIOR
+
+The intro should behave like a timed cinematic sequence:
+
+1. The code-editor hero is displayed normally.
+2. When the intro section becomes visible, wait briefly.
+3. Type or reveal `build();` with a blinking cursor.
+4. After the build command completes, fade the editor interface out.
+5. Fade the existing Software Projects carousel into the exact same viewport.
+6. Once visible, the carousel auto-advances every 20 seconds.
+7. The carousel keeps its current design, controls, layout, and project slides.
+
+The sequence should play automatically once.
+
+Scrolling should only move the visitor normally through the page.
+
+Do not connect animation progress to scroll position.
+
+REMOVE
+
+Remove any use of scroll progress for:
+
+- editor scale
+- editor opacity
+- editor translateY
+- build text reveal
+- carousel entrance
+- animation phase switching
+
+Remove or stop using:
+The core fix is this:
+
+NOT:
+scroll position → animation progress
+
+YES:
+section becomes visible → timed sequence starts
+Codex heard “locked scene” and interpreted it as “turn scrolling into a video scrubber.” Tiny cinema goblin behavior.
+
+
+okie! the homepage is somwehere im happy with!!! we need to redesign the project pages :) 
+
+Wed, Jul 15 at 6:59 PM
+
+Pasted text(20).txt
+Document
+
+Thu, Jul 16 at 2:27 PM
+it feels a bit too large? like the headers are too big. and i want to add a section other than that demo with the device, a horizontal photo display with a video demo at the start, and screenshots following, like a google playstore app display
+
+theres this random ass fucking 0 and i cant find it in vs code
+
+
+Pasted code.ts
+TypeScript
+
+image(26).png
+image(27).png
+
+image(26).png
+image(27).png
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect, useId, useRef, useState, type WheelEvent } from "react";
+import type { ProjectMediaItem } from "@/data/projects";
+
+function MissingMedia({ item }: { item: ProjectMediaItem }) {
+  return (
+    <div className="grid size-full min-h-64 place-items-center border border-dashed border-white/15 bg-[linear-gradient(145deg,rgba(255,141,199,.08),transparent_48%)] p-8 text-center">
+      <div>
+        <span className="mb-3 block font-mono text-[10px] font-bold tracking-[0.2em] text-accent uppercase">
+          {item.type === "video" ? "Demo video needed" : "Screenshot needed"}
+        </span>
+        <p className="m-0 text-sm text-muted">{item.alt}</p>
+        {item.placeholder && <span className="mt-3 block break-all font-mono text-[10px] text-white/35">{item.placeholder}</span>}
+      </div>
+    </div>
+  );
+}
+
+function ProjectMediaCard({ item }: { item: ProjectMediaItem }) {
+  const portrait = item.orientation === "portrait" || item.device === "phone";
+  const square = item.orientation === "square" || item.device === "watch";
+  const wide = item.type === "video" || (!portrait && !square);
+  const width = wide
+    ? "w-[min(75vw,900px)] max-md:w-[90vw]"
+    : square
+      ? "w-[min(42vw,380px)] max-md:w-[76vw]"
+      : "w-[clamp(280px,30vw,360px)] max-md:w-[78vw]";
+  const aspect = portrait ? "aspect-[9/19]" : square ? "aspect-square" : "aspect-video";
+  const deviceFrame = item.device === "phone"
+    ? "rounded-[32px] border-[6px] border-[#292932]"
+    : item.device === "tablet"
+      ? "rounded-[24px] border-[7px] border-[#292932]"
+      : item.device === "watch"
+        ? "rounded-[32px] border-[6px] border-[#34343d]"
+        : "rounded-2xl border border-white/12";
+
+  return (
+    <article className={media-rail-card shrink-0 snap-start ${width}}>
+      <div className={relative overflow-hidden bg-[#101016] shadow-2xl shadow-black/40 ${aspect} ${deviceFrame}}>
+        {item.type === "video" && item.src ? (
+          <video className="size-full bg-black object-contain" controls playsInline poster={item.poster} preload="metadata">
+            <source src={item.src} type="video/mp4" />
+            Your browser does not support embedded video. {item.externalUrl && <a href={item.externalUrl}>Open the demo instead.</a>}
+          </video>
+        ) : item.type === "image" && item.src ? (
+          <Image alt={item.alt} className="object-contain" fill sizes={wide ? "(max-width: 768px) 90vw, 900px" : "(max-width: 768px) 78vw, 360px"} src={item.src} />
+        ) : (
+          <MissingMedia item={item} />
+        )}
+      </div>
+      {(item.title || item.caption || item.externalUrl) && (
+        <div className="pt-5">
+          {item.title && <h3 className="m-0 text-[clamp(1.25rem,2vw,1.65rem)] tracking-[-0.03em]">{item.title}</h3>}
+          {item.caption && <p className="mb-0 mt-2 max-w-[65ch] text-sm leading-relaxed text-muted">{item.caption}</p>}
+          {item.externalUrl && <a className="action-secondary mt-4" href={item.externalUrl} rel="noreferrer" target="_blank">Open demo ↗</a>}
+        </div>
+      )}
+    </article>
+  );
+}
+
+export function ProjectMediaShowcase({ items, projectTitle }: { items: ProjectMediaItem[]; projectTitle: string }) {
+  const railRef = useRef<HTMLDivElement>(null);
+  const railId = useId();
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  const updateControls = useCallback(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    setAtStart(rail.scrollLeft <= 2);
+    setAtEnd(rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2);
+  }, []);
+
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    updateControls();
+    const observer = new ResizeObserver(updateControls);
+    observer.observe(rail);
+    rail.addEventListener("scroll", updateControls, { passive: true });
+    return () => {
+      observer.disconnect();
+      rail.removeEventListener("scroll", updateControls);
+    };
+  }, [updateControls]);
+
+  function scrollByItem(direction: -1 | 1) {
+    const rail = railRef.current;
+    if (!rail) return;
+    const cards = Array.from(rail.querySelectorAll<HTMLElement>(".media-rail-card"));
+    const current = rail.scrollLeft;
+    const target = direction > 0
+      ? cards.find((card) => card.offsetLeft > current + 8)
+      : cards.toReversed().find((card) => card.offsetLeft < current - 8);
+    target?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+  }
+
+  function handleWheel(event: WheelEvent<HTMLDivElement>) {
+    const rail = railRef.current;
+    if (!rail || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    const canMove = event.deltaY > 0 ? !atEnd : !atStart;
+    if (!canMove) return;
+    event.preventDefault();
+    rail.scrollLeft += event.deltaY;
+  }
+
+  return (
+    <section className="border-y border-white/10 bg-[#09090d] py-20 max-md:py-14" aria-labelledby={${railId}-heading}>
+      <div className="mx-auto w-[min(1180px,calc(100%-40px))]">
+        <div className="mb-10 flex items-end justify-between gap-6 max-md:mb-8">
+          <div>
+            <p className="mb-3 font-mono text-[11px] font-bold tracking-[0.2em] text-accent uppercase">Product walkthrough</p>
+            <h2 className="m-0 text-[clamp(2rem,4vw,3.5rem)] leading-[0.95] font-bold tracking-[-0.055em]" id={${railId}-heading}>See it in action.</h2>
+          </div>
+          <div className="flex gap-2 max-md:hidden" aria-controls={railId}>
+            <button className="grid size-11 place-items-center rounded-full border border-white/15 text-lg transition-colors hover:border-accent disabled:cursor-default disabled:opacity-30" disabled={atStart} onClick={() => scrollByItem(-1)} type="button" aria-label={Show previous ${projectTitle} media}>←</button>
+            <button className="grid size-11 place-items-center rounded-full border border-white/15 text-lg transition-colors hover:border-accent disabled:cursor-default disabled:opacity-30" disabled={atEnd} onClick={() => scrollByItem(1)} type="button" aria-label={Show next ${projectTitle} media}>→</button>
+          </div>
+        </div>
+        <div className="media-rail flex snap-x snap-proximity gap-6 overflow-x-auto pb-5 max-md:gap-4" id={railId} onWheel={handleWheel} ref={railRef} tabIndex={0} aria-label={${projectTitle} media gallery}>
+          {items.map((item, index) => <ProjectMediaCard item={item} key={${item.src ?? item.placeholder ?? item.externalUrl}-${index}} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+Pasted code(1).ts
+TypeScript
+youre right, its because its missing development journey data. can we add placeholder data for it?
+
+
+Pasted code(2).ts
+TypeScript
+are you sure thats what its called?
+
+Yep — same culprit as before: .next is still inside your Git history, even if you later added it to .gitignore.
+
+GitHub is rejecting this historical file:
+
+.next/dev/cache/turbopack/v16.2.10/00001728.sst
+133.08 MB
+The clean fix, since this repo still hasn’t successfully pushed, is to recreate the Git history without touching your actual project files.
+
+From:
+
+~/Documents/Repositories/Portfolio-Website
+run:
+
+rm -rf .git
+Then make sure .gitignore contains at least:
+
+node_modules
+.next
+out
+dist
+.env*
+Check it:
+
+cat .gitignore
+Then initialize Git again:
+
+git init
+git add .
+git commit -m "Initial portfolio"
+Set the branch:
+
+git branch -M main
+Add your SSH remote:
+
+git remote add origin git@github.com:exzestential-crisis/portfolio.git
+Then push:
+
+git push -u origin main
+Before pushing, you can confirm .next is no longer being tracked:
+
+git ls-files | grep '^.next'
+That command should print nothing.
+
+And yes, use main now instead of master just to keep it standard.
+
+The important bit: rm -rf .git deletes only the local Git history/config, not your project source code. Your portfolio files stay exactly where they are.
+
+
+
+projects.ts
+TypeScript
+
+public.zip
+Zip Archive
+here! can you send me a renamed version for cleanliness
+
+EHEHE yes 😭💗 I went through the media and renamed the chaos into human-readable filenames.
+
+I organized the three folders around what each screenshot actually shows, for example:
+
+Minnano → storefront.png, product-details.png, cart.png, checkout.png, order-confirmation.png, sign-in.png, etc.
+
+FlashBack → current-landing-page.png, current-dashboard.png, original-decks.png, original-study-mode.png, full-project-demo.mp4, etc.
+
+UniDoc → doctor-discovery.jpg, doctor-profile.jpg, search-filters.jpg, booking-time.jpg, booking-concern.jpg, appointments.jpg, etc.
+
+I also converted the Minnano .webm walkthrough into a cleaner storefront-demo.mp4, which will work nicely with the video component you already made. Your projects.ts is already structured to accept /projects/... media paths. 
+
+
+Here you go
+Download the cleaned + renamed public folder
+
+You can replace your existing:
+
+public/
+with the one inside that ZIP.
+
+I haven't modified projects.ts yet in this download—I only cleaned and renamed the actual media assets so we have a sane foundation first.
+
+Next, I can take your projects.ts and wire all these exact images/videos into Minnano, FlashBack, and UniDoc, including the titles, captions, ordering, device types, and hero images. That'll make the galleries actually populate instead of showing the placeholders.
+
+
+can you send the renamed project.ts
+
+YEP hehe. I updated the project data to use the cleaned filenames for Minnano, FlashBack, and UniDoc, including their media galleries and showcase images. I also removed the old screenshot placeholders for those projects. The structure still follows your existing ProjectMediaItem model. 
+
+
+Download the updated projects.ts
+
+Just rename it back to:
+
+projects.ts
+and replace your existing data/projects.ts.
+
+It expects the assets from the renamed public ZIP I sent you, so the two are designed to go together. 
+
+
+projects-renamed-media.ts
+Code
+
+
+projects-renamed-media.ts
+
+
 export type ProjectScreenshot = {
   alt: string;
   caption: string;
@@ -362,10 +701,76 @@ export const projects: Project[] = [
       backgroundLabel: "Browse · choose · basket",
       visuals: [{
         device: "browser",
-        alt: "Expected Minnano desktop storefront screenshot",
-        placeholder: "/projects/minnano/storefront-desktop.png"
+        alt: "Minnano storefront",
+        src: "/projects/minnano/storefront.png",
+        placeholder: "/projects/minnano/storefront.png"
       }]
     },
+    media: [
+      {
+        type: "video",
+        src: "/projects/minnano/storefront-demo.mp4",
+        alt: "Minnano storefront walkthrough",
+        title: "Storefront walkthrough",
+        caption: "A walkthrough of Minnano's locally hosted shopping experience.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/minnano/storefront.png",
+        alt: "Minnano storefront",
+        title: "Product discovery",
+        caption: "The main storefront for browsing available products.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/minnano/product-details.png",
+        alt: "Minnano product details page",
+        title: "Product details",
+        caption: "Product information, variations, pricing, and quantity controls.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/minnano/cart.png",
+        alt: "Minnano shopping cart",
+        title: "Shopping basket",
+        caption: "A persistent basket for reviewing and updating selected products.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/minnano/checkout.png",
+        alt: "Minnano checkout page",
+        title: "Checkout",
+        caption: "The checkout stage of the storefront workflow.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/minnano/order-confirmation.png",
+        alt: "Minnano order confirmation screen",
+        title: "Order confirmation",
+        caption: "Confirmation at the end of the prototype purchase flow.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/minnano/sign-in.png",
+        alt: "Minnano sign-in interface",
+        title: "Authentication",
+        caption: "The sign-in interface used by the storefront prototype.",
+        orientation: "landscape",
+        device: "browser"
+      }
+    ],
     highlights: [
       "Loads a product catalog from PHP and supports keyword search across product names, descriptions, and tags.",
       "Routes from product cards to detail views with image thumbnails, ratings, variation-specific images and prices, quantity controls, and shipping-information UI.",
@@ -385,14 +790,6 @@ export const projects: Project[] = [
         "Keeping product imagery and prices responsive to variation selection while supporting thumbnail navigation and passing product context through a dynamic product route."
       ]
     },
-    screenshots: [
-      {
-        type: "desktop",
-        alt: "Placeholder for a desktop screenshot of the Minnano storefront",
-        caption: "Storefront screenshot to be added.",
-        placeholder: "Add the actual image to public/projects/minnano/, then replace this placeholder with its /projects/minnano/... path."
-      }
-    ]
   },
   {
     slug: "flashback",
@@ -415,16 +812,65 @@ export const projects: Project[] = [
       visuals: [
         {
           device: "browser",
-          alt: "Expected FlashBack desktop dashboard screenshot",
-          placeholder: "/projects/flashback/dashboard-desktop.png"
+          alt: "FlashBack current dashboard",
+          src: "/projects/flashback/current-dashboard.png",
+          placeholder: "/projects/flashback/current-dashboard.png"
         },
         {
           device: "phone",
-          alt: "Expected FlashBack mobile study interface screenshot",
-          placeholder: "/projects/flashback/study-mobile.png"
+          alt: "FlashBack current landing page",
+          src: "/projects/flashback/current-landing-page.png",
+          placeholder: "/projects/flashback/current-landing-page.png"
         }
       ]
     },
+    media: [
+      {
+        type: "video",
+        src: "/projects/flashback/full-project-demo.mp4",
+        alt: "FlashBack project walkthrough",
+        title: "Project walkthrough",
+        caption: "A walkthrough of FlashBack and its study experience.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/flashback/current-landing-page.png",
+        alt: "FlashBack current landing page",
+        title: "Current rebuild",
+        caption: "The redesigned landing experience from the modern rebuild.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/flashback/current-dashboard.png",
+        alt: "FlashBack current dashboard",
+        title: "Dashboard",
+        caption: "The current responsive workspace for organizing study material.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/flashback/original-decks.png",
+        alt: "FlashBack original decks interface",
+        title: "Original deck interface",
+        caption: "A look at the functional React-era implementation before the rebuild.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/flashback/original-study-mode.png",
+        alt: "FlashBack original study mode",
+        title: "Original study mode",
+        caption: "The earlier study experience that established the project's functional foundation.",
+        orientation: "landscape",
+        device: "browser"
+      }
+    ],
     highlights: [
       "Built the original functional version with a React client, Express API, MySQL data model, and authentication workflows.",
       "Reworked the project around Next.js App Router, TypeScript, Supabase-backed sessions, and authenticated folder and deck APIs.",
@@ -477,14 +923,6 @@ export const projects: Project[] = [
         "Improving responsive navigation, content states, and motion while continuing to rebuild the underlying application workflows."
       ]
     },
-    screenshots: [
-      {
-        type: "desktop",
-        alt: "Placeholder for a desktop screenshot of the FlashBack study application",
-        caption: "Current rebuild screenshot to be added.",
-        placeholder: "Add the actual image to public/projects/flashback/, then replace this placeholder with its /projects/flashback/... path."
-      }
-    ]
   },
   {
     slug: "unidoc",
@@ -508,16 +946,74 @@ export const projects: Project[] = [
       visuals: [
         {
           device: "browser",
-          alt: "Expected UniDoc appointment booking interface screenshot",
-          placeholder: "/projects/unidoc/booking-desktop.png"
+          alt: "UniDoc doctor discovery interface",
+          src: "/projects/unidoc/doctor-discovery.jpg",
+          placeholder: "/projects/unidoc/doctor-discovery.jpg"
         },
         {
           device: "phone",
-          alt: "Expected UniDoc mobile doctor discovery screenshot",
-          placeholder: "/projects/unidoc/discovery-mobile.png"
+          alt: "UniDoc doctor profile interface",
+          src: "/projects/unidoc/doctor-profile.jpg",
+          placeholder: "/projects/unidoc/doctor-profile.jpg"
         }
       ]
     },
+    media: [
+      {
+        type: "image",
+        src: "/projects/unidoc/doctor-discovery.jpg",
+        alt: "UniDoc doctor discovery interface",
+        title: "Doctor discovery",
+        caption: "Browse and compare mock healthcare providers through the patient-focused discovery flow.",
+        orientation: "portrait",
+        device: "phone"
+      },
+      {
+        type: "image",
+        src: "/projects/unidoc/search-filters.jpg",
+        alt: "UniDoc doctor search filters",
+        title: "Search filters",
+        caption: "Filter mock doctors by relevant discovery criteria.",
+        orientation: "portrait",
+        device: "phone"
+      },
+      {
+        type: "image",
+        src: "/projects/unidoc/doctor-profile.jpg",
+        alt: "UniDoc doctor profile",
+        title: "Doctor profiles",
+        caption: "Review provider information, services, and appointment availability.",
+        orientation: "portrait",
+        device: "phone"
+      },
+      {
+        type: "image",
+        src: "/projects/unidoc/booking-time.jpg",
+        alt: "UniDoc appointment time selection",
+        title: "Choose a time",
+        caption: "Select an available mock appointment slot.",
+        orientation: "portrait",
+        device: "phone"
+      },
+      {
+        type: "image",
+        src: "/projects/unidoc/booking-concern.jpg",
+        alt: "UniDoc booking concern form",
+        title: "Booking details",
+        caption: "Provide the information needed to complete the demonstration booking flow.",
+        orientation: "portrait",
+        device: "phone"
+      },
+      {
+        type: "image",
+        src: "/projects/unidoc/appointments.jpg",
+        alt: "UniDoc appointments interface",
+        title: "Appointment management",
+        caption: "Review and manage upcoming and past mock appointments.",
+        orientation: "portrait",
+        device: "phone"
+      }
+    ],
     highlights: [
       "Searches and filters mock doctors by specialty, experience, rating, gender, language, verification, and availability.",
       "Presents doctor profiles, services, hospitals, and available appointment slots in a responsive discovery flow.",
@@ -594,14 +1090,6 @@ export const projects: Project[] = [
         }
       ]
     },
-    screenshots: [
-      {
-        type: "desktop",
-        alt: "Placeholder for a desktop screenshot of the UniDoc appointment scheduling demo",
-        caption: "Appointment scheduling screenshot to be added.",
-        placeholder: "Add the actual image to public/projects/unidoc/, then replace this placeholder with its /projects/unidoc/... path."
-      }
-    ]
   },
   {
     slug: "flashwordle",
