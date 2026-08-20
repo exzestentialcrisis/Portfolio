@@ -9,6 +9,7 @@ const groups = [
     "Software",
     [
       ["Alera", "/projects/alera"],
+      ["Bohol Vintage Cars", "/projects/bohol-vintage-cars"],
       ["Minnano", "/projects/minnano"],
       ["FlashBack", "/projects/flashback"],
       ["UniDoc", "/projects/unidoc"],
