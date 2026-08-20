@@ -7,7 +7,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { StackSection } from "@/components/StackSection";
 import { designWork, projects } from "@/data/projects";
 
-const showcaseOrder = ["alera", "minnano", "flashback", "unidoc"];
+const showcaseOrder = ["alera", "bohol-vintage-cars", "minnano", "flashback", "unidoc"];
 const software = showcaseOrder
   .map((slug) => projects.find((project) => project.slug === slug))
   .filter((project): project is (typeof projects)[number] => Boolean(project));

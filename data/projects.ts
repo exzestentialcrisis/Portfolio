@@ -942,6 +942,248 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "bohol-vintage-cars",
+    title: "Bohol Vintage Cars",
+    category: "Client Demo · Vintage Car Rental",
+    summary:
+      "A client-facing demonstration of a vintage car rental and operations platform being developed for Bohol Vintage Cars.",
+    description:
+      "Bohol Vintage Cars is a demonstration web application developed around the workflows of Bohol Vintage Cars, an exotic and vintage car rental business in Baclayon, Bohol. The demo explores the planned customer booking experience and administrative operations, including vehicle discovery, rental requests, fleet management, maintenance tasks, financial views, and historical analytics. It represents the current design and development direction of the system; the production system intended for actual business operations is still under development.",
+    tags: ["React", "React Router", "Leaflet", "JavaScript", "CSS", "Mock Data"],
+    featured: true,
+    projectType: "software",
+    section: "software",
+    accent: "BV",
+    status: "prototype",
+    statusLabel: "Client Demo · Production System In Development",
+    showcase: {
+      headline: "Vintage cars, modern operations.",
+      description:
+        "A demonstration of the planned Bohol Vintage Cars digital experience, connecting customer-facing vehicle discovery and booking with administrative fleet and rental management.",
+      backgroundLabel: "Discover · book · manage",
+      visuals: [
+        {
+          device: "browser",
+          alt: "Bohol Vintage Cars customer-facing homepage with a vintage vehicle hero",
+          src: "/projects/bohol-vintage-cars/customer-home-vintage-hero.jpg",
+          placeholder: "/projects/bohol-vintage-cars/customer-home-vintage-hero.jpg"
+        },
+        {
+          device: "browser",
+          alt: "Bohol Vintage Cars administrative dashboard overview",
+          src: "/projects/bohol-vintage-cars/admin-dashboard-overview.jpg",
+          placeholder: "/projects/bohol-vintage-cars/admin-dashboard-overview.jpg"
+        }
+      ]
+    },
+    media: [
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/customer-home-vintage-hero.jpg",
+        alt: "Bohol Vintage Cars customer homepage featuring a vintage vehicle",
+        title: "Customer landing experience",
+        caption: "The public-facing demo introduces the rental experience through a visual, story-led vintage car presentation.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/customer-featured-vintage-cars.jpg",
+        alt: "Bohol Vintage Cars featured vintage vehicle cards",
+        title: "Featured fleet",
+        caption: "Customers can browse featured vintage vehicles and move toward the rental flow from the public site.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/customer-rental-services.jpg",
+        alt: "Bohol Vintage Cars rental services section",
+        title: "Rental services",
+        caption: "The demo presents different rental use cases and service options before guiding customers into booking.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/customer-booking-process.jpg",
+        alt: "Bohol Vintage Cars booking process overview",
+        title: "Booking process",
+        caption: "A visible step-by-step process explains how a rental request progresses from choosing a service through confirmation.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/booking-rental-purpose.jpg",
+        alt: "Bohol Vintage Cars booking flow asking the purpose of the rental",
+        title: "Rental purpose",
+        caption: "The booking flow adapts around the customer's intended use, such as weddings, events, or photoshoots.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/booking-date-selection.jpg",
+        alt: "Bohol Vintage Cars rental date selection calendar",
+        title: "Date selection",
+        caption: "Customers select the intended rental date within the guided booking workflow.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/booking-car-selection.jpg",
+        alt: "Bohol Vintage Cars vintage car selection step",
+        title: "Choose a vehicle",
+        caption: "The booking flow presents available vintage cars as selectable options before route and request details.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/booking-wedding-route.jpg",
+        alt: "Bohol Vintage Cars wedding route planning screen with a map",
+        title: "Route planning",
+        caption: "Leaflet-backed mapping supports route-oriented booking details for rental scenarios that depend on pickup and destination planning.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/booking-request-confirmation.jpg",
+        alt: "Bohol Vintage Cars booking request confirmation screen",
+        title: "Request confirmation",
+        caption: "The demo closes the customer workflow with a clear request-submission state and next-step guidance.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/customer-stories-grid.jpg",
+        alt: "Bohol Vintage Cars customer stories grid",
+        title: "Customer stories",
+        caption: "Story content gives the rental experience a more editorial, occasion-focused presentation.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/story-wedding-arrival.jpg",
+        alt: "Bohol Vintage Cars wedding story article",
+        title: "Story detail",
+        caption: "Individual story pages expand the public website beyond fleet browsing into real-world rental inspiration.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/admin-dashboard-overview.jpg",
+        alt: "Bohol Vintage Cars administrative dashboard",
+        title: "Operations dashboard",
+        caption: "The admin dashboard summarizes booking requests, fleet activity, revenue indicators, and daily tasks.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/admin-booking-requests.jpg",
+        alt: "Bohol Vintage Cars administrative booking request management screen",
+        title: "Booking requests",
+        caption: "Administrators can review rental requests and their statuses from a dedicated operational view.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/admin-fleet-management.jpg",
+        alt: "Bohol Vintage Cars fleet management dashboard",
+        title: "Fleet management",
+        caption: "The fleet area organizes vehicle availability and individual car records for administrative use.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/admin-tasks-maintenance.jpg",
+        alt: "Bohol Vintage Cars task and maintenance management screen",
+        title: "Tasks and maintenance",
+        caption: "Daily operational and vehicle-maintenance tasks are surfaced as an actionable admin workflow.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/admin-financials.jpg",
+        alt: "Bohol Vintage Cars financial dashboard",
+        title: "Financial overview",
+        caption: "The demo explores revenue summaries, monthly trends, and breakdowns as part of the planned administrative system.",
+        orientation: "landscape",
+        device: "browser"
+      },
+      {
+        type: "image",
+        src: "/projects/bohol-vintage-cars/admin-analytics-overview.jpg",
+        alt: "Bohol Vintage Cars analytics dashboard",
+        title: "Historical analytics",
+        caption: "Booking demand, lead time, utilization, and booking-type trends are presented as operational decision-support views.",
+        orientation: "landscape",
+        device: "browser"
+      }
+    ],
+    highlights: [
+      "Designed a customer-facing flow for discovering vintage vehicles and progressing through a structured rental request.",
+      "Built administrative demo workflows for booking requests, fleet records, vehicle management, maintenance tasks, financial views, and analytics.",
+      "Used map-based route planning for booking scenarios where pickup, ceremony, event, or destination locations matter.",
+      "Structured the demo around the workflows of an existing Bohol-based vintage and exotic car rental business while keeping it clearly separate from the production system still under development."
+    ],
+    links: [
+      {
+        label: "View demo repository",
+        href: "https://github.com/exzestential-crisis/bohol-vintage-cars",
+        kind: "repository"
+      }
+    ],
+    caseStudy: {
+      overview:
+        "This portfolio entry presents the current client demonstration for Bohol Vintage Cars. It explores the proposed customer and administrative experience for the rental business, but it is not the live production platform used for actual operations. The production system remains under development.",
+      architecture:
+        "The current demo is a React single-page application using React Router to separate the public homepage, guided booking flow, story pages, and an administrative area. The admin side includes dedicated routes for the dashboard, booking requests and details, fleet and vehicle records, tasks and maintenance, financials, and analytics. Leaflet supports route-oriented mapping in the booking experience, while the demonstration currently relies on in-repository mock and sample data modules for fleet, bookings, tasks, financials, analytics, and stories.",
+      challenges: [
+        "Designing one product around two substantially different experiences: customers requesting rentals and administrators coordinating the business behind those rentals.",
+        "Turning vintage vehicles into managed operational assets with availability, booking context, maintenance needs, and vehicle-specific records.",
+        "Creating a booking flow flexible enough to represent different rental purposes, dates, vehicle choices, and route requirements without overwhelming the customer.",
+        "Keeping the client demonstration visually convincing and operationally detailed while clearly separating it from the production system that is still being developed."
+      ],
+      sections: [
+        {
+          label: "Project context",
+          title: "Designed around a real rental business",
+          body:
+            "The demonstration is based on Bohol Vintage Cars, an exotic and vintage car rental business in Baclayon, Bohol. The project translates the business's public rental experience and internal operational needs into a proposed digital platform."
+        },
+        {
+          label: "Customer experience",
+          title: "From discovering a car to submitting a request",
+          body:
+            "The customer-facing demo combines visual fleet discovery, service information, rental stories, and a guided booking workflow covering rental purpose, dates, car selection, route planning, and request confirmation."
+        },
+        {
+          label: "Administrative experience",
+          title: "Managing the work behind each rental",
+          body:
+            "The administrative demo expands into booking-request review, fleet management, individual vehicle records, recurring tasks and maintenance, financial summaries, and historical analytics for business operations."
+        },
+        {
+          label: "Project status",
+          title: "A client demo preceding the production system",
+          body:
+            "The version shown in this portfolio is a demonstration of the intended product direction and workflows. It is not the live operational platform currently used by Bohol Vintage Cars. The production system intended for real-world business use is still under development."
+        }
+      ]
+    }
+  },
+  {
     slug: "flashwordle",
     title: "FlashWordle",
     category: "Word Game · Web Application",
@@ -1033,14 +1275,14 @@ export const designWork = [
   title: "Alera Caregiver Dashboard",
   type: "Healthcare UI study",
   note: "Caregiver dashboard, patient views, alert states, vitals, reminders, and monitoring workflows designed for the Alera capstone.",
-  image: "/projects/alera/caregiver-home-dashboard.jpg",
+  image: "/design/alera.jpg",
   prototypeUrl: "https://www.figma.com/design/biePwqVocjqt927LqrXMS2/Alera---Digital-Health-Monitor?node-id=34-212&t=oLkON4Fnd4gmJyEA-0"
 },
 {
   title: "FitFusion",
   type: "Fitness UI study",
   note: "A fitness-focused interface exploration designed in Figma, covering workout and wellness-oriented user flows.",
-  image: "/design/fitfusion.png",
+  image: "/design/fitfusion.jpeg",
   prototypeUrl:
     "https://www.figma.com/design/CbyaGI7adPpd6YJ3mpZJhm/FITFUSION?node-id=0-1&p=f&t=EUfciYi9AJbR8Wht-0"
 },  { title: "Design Systems", type: "Components", note: "Show typography, spacing, buttons, inputs, cards, and reusable patterns.", image: "/design/design-system.png", prototypeUrl: "" }

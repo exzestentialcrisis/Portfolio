@@ -15,7 +15,7 @@ export function ProfilePortrait({ className = "" }: { className?: string }) {
           fill
           onError={() => setMissing(true)}
           sizes="(max-width: 768px) 80vw, 360px"
-          src="/profile/akina-portrait.jpg"
+          src="/profile/exze-portrait.jpg"
         />
       ) : (
         <div className="grid size-full place-items-center border border-dashed border-white/15 bg-[linear-gradient(145deg,rgba(255,141,199,.12),transparent_55%)] p-5 text-center">
