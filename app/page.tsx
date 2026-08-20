@@ -1,0 +1,388 @@
+import Link from "next/link";
+import { CompileTransition } from "@/components/CompileTransition";
+import { EditorHero } from "@/components/EditorHero";
+import { ProfilePortrait } from "@/components/ProfilePortrait";
+import { ProjectCard } from "@/components/ProjectCard";
+import { StackSection } from "@/components/StackSection";
+import { designWork, projects } from "@/data/projects";
+
+const showcaseOrder = ["alera", "minnano", "flashback", "unidoc"];
+const software = showcaseOrder
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project): project is (typeof projects)[number] => Boolean(project));
+const innovationOrder = ["raidiology", "pulsepal", "finley"];
+const innovation = innovationOrder
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project): project is (typeof projects)[number] => Boolean(project));
+const smallOrder = ["hulam-basa", "flashwordle", "budget-tracker"];
+const smaller = smallOrder
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project): project is (typeof projects)[number] => Boolean(project));
+const shell = "mx-auto w-[min(1120px,calc(100%-40px))]";
+
+function AssetPlaceholder({ path, label }: { path: string; label: string }) {
+  return (
+    <div className="grid min-h-52 place-items-center border border-dashed border-white/15 bg-[linear-gradient(145deg,rgba(255,141,199,.08),transparent_50%)] p-6 text-center">
+      <div>
+        <span className="text-xs font-black tracking-[.14em] text-accent uppercase">
+          {label}
+        </span>
+        <span className="mt-3 block break-all font-mono text-[10px] text-muted">
+          {path}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function DesignComingSoonCard() {
+  return (
+    <article className="col-span-7 grid min-h-[340px] place-items-center rounded-2xl border border-dashed border-white/15 bg-panel/50 p-8 text-center max-md:col-span-12">
+      <div>
+        <span className="font-mono text-[10px] font-bold tracking-[.18em] text-accent uppercase">
+          Figma / work in progress
+        </span>
+        <h3 className="mt-4 text-3xl">Coming soon</h3>
+        <p className="mx-auto max-w-sm text-sm leading-relaxed text-muted">
+          Another design project will be added here when its visuals and details
+          are ready.
+        </p>
+      </div>
+    </article>
+  );
+}
+
+function ProjectComingSoonCard() {
+  return (
+    <article className="flex min-h-[280px] h-full flex-col rounded-3xl border border-dashed border-white/15 bg-panel/50 p-6">
+      <div className="mb-5 flex min-h-[26px] flex-wrap gap-2">
+        <span className="w-fit rounded-full border border-white/15 px-2.5 py-1 text-xs font-extrabold tracking-[0.08em] text-muted uppercase">
+          In the works
+        </span>
+      </div>
+      <div className="mb-4 flex items-center gap-4">
+        <div
+          className="grid size-14 shrink-0 place-items-center rounded-[17px] border border-accent/30 bg-accent/10 font-black text-accent"
+          aria-hidden="true"
+        >
+          ++
+        </div>
+        <div className="flex flex-col justify-start">
+          <p className="mb-3.5 text-xs font-extrabold tracking-[0.16em] text-accent uppercase">
+            Small project
+          </p>
+          <h3 className="text-[1.7rem] leading-tight font-bold">Coming soon</h3>
+        </div>
+      </div>
+      <p className="text-muted">
+        Another compact build will appear here once its project details are
+        verified.
+      </p>
+    </article>
+  );
+}
+
+export default function Home() {
+  const radiology = innovation[0];
+  return (
+    <main className="snap-y snap-proximity">
+      <a className="skip-link" href="#top">
+        Skip to main content
+      </a>
+      <nav
+        className="fixed top-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-6 rounded-full border border-white/10 bg-canvas/80 px-5 py-3 text-xs font-bold shadow-xl backdrop-blur max-md:hidden"
+        aria-label="Primary navigation"
+      >
+        <a href="#top">
+          AKI<span className="text-accent">.</span>
+        </a>
+        <a href="#software">Software</a>
+        <a href="#innovation">Research</a>
+        <a href="#design">Design</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <EditorHero />
+      <CompileTransition projects={software} />
+
+      <section
+        className="innovation-grid snap-start border-b border-white/10 py-28"
+        id="innovation"
+        aria-labelledby="innovation-heading"
+      >
+        <div className={shell}>
+          <header className="mb-14 ">
+            <p className="eyebrow">Research / Innovation / Competitions</p>
+            <h2 className="section-title" id="innovation-heading">
+              Every product starts as an idea.
+            </h2>
+            <p className="mt-5 text-lg text-muted">
+              Research turns meaningful problems into buildable systems. This
+              board holds the concepts, evidence, workflows, and collaborations
+              behind the code.
+            </p>
+          </header>
+          <article
+            className="mb-5 grid grid-cols-[1.08fr_.92fr] overflow-hidden rounded-3xl border border-accent/30 bg-panel max-md:grid-cols-1"
+            id="raidiology"
+          >
+            <div className="p-[clamp(28px,5vw,64px)]">
+              <div className="mb-6 flex flex-wrap gap-2">
+                {radiology.awardLabels?.map((award) => (
+                  <span
+                    className="rounded-full bg-accent px-3 py-2 text-xs font-black text-[#190e15]"
+                    key={award}
+                  >
+                    {award}
+                  </span>
+                ))}
+              </div>
+              <p className="eyebrow">
+                Featured research board · proof of concept
+              </p>
+              <h3 className="text-[clamp(3rem,7vw,6rem)] leading-[.9] font-bold tracking-[-.06em]">
+                {radiology.title}
+              </h3>
+              <p className="text-xl leading-relaxed">{radiology.summary}</p>
+              <p className="leading-relaxed text-muted">
+                {radiology.caseStudy?.overview}
+              </p>
+              <div className="my-7 grid grid-cols-2 gap-3 text-sm max-sm:grid-cols-1">
+                {[
+                  "Problem",
+                  "Proposed solution",
+                  "Workflow",
+                  "Intended impact",
+                  "Pitch materials",
+                  "Research",
+                ].map((item) => (
+                  <div className="border-l border-accent/50 pl-3" key={item}>
+                    {item}
+                  </div>
+                ))}
+              </div>
+              <Link
+                className="action-primary"
+                href={`/projects/${radiology.slug}`}
+              >
+                Open research project
+              </Link>
+            </div>
+            <div className="grid gap-3 bg-[#101018] p-5">
+              <AssetPlaceholder
+                label="Pitch deck / workflow"
+                path="/projects/radiology/pitch-deck.png"
+              />
+              <AssetPlaceholder
+                label="Certificate / event photo"
+                path="/projects/radiology/recognition.jpg"
+              />
+            </div>
+          </article>
+          <div className="grid grid-cols-2 gap-5 max-md:grid-cols-1">
+            <article className="research-card" id="pulsepal">
+              <p className="eyebrow">Project evolution</p>
+              <h3 className="text-3xl">PulsePal</h3>
+              <p className="text-muted">{innovation[1].description}</p>
+              <div className="my-8 flex items-center gap-3 font-mono text-xs">
+                <span className="rounded border border-white/15 p-2">
+                  PulsePal
+                </span>
+                <span className="text-accent">→ research + redesign →</span>
+                <span className="rounded border border-accent/40 p-2 text-accent">
+                  Alera
+                </span>
+              </div>
+              <Link href="/projects/pulsepal">View evolution story →</Link>
+            </article>
+            <article className="research-card" id="finley">
+              <span className="rounded-full border border-accent/40 px-3 py-1.5 text-xs font-black text-accent">
+                {innovation[2].contributionLabel}
+              </span>
+              <h3 className="mt-7 text-3xl">Finley</h3>
+              <p className="text-muted">{innovation[2].description}</p>
+              <p className="mt-8 border-l border-white/15 pl-4 text-sm text-muted">
+                Contribution details remain intentionally limited to the
+                verified supporting-team role.
+              </p>
+              <Link className="mt-auto pt-8" href="/projects/finley">
+                View collaboration →
+              </Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className={`${shell} py-28`}
+        id="design"
+        aria-labelledby="design-heading"
+      >
+        <header className="mb-12">
+          <p className="eyebrow">UI/UX · Figma</p>
+          <h2 className="section-title" id="design-heading">
+            Interfaces before implementation.
+          </h2>
+          <p className="mt-5 text-muted">
+            A separate design board for wireframes, systems, component
+            explorations, and prototypes.
+          </p>
+        </header>
+        <div className="grid grid-cols-12 gap-5">
+          {designWork.map((item, index) => (
+            <figure
+              className={`${index === 0 ? "col-span-7" : "col-span-5"} overflow-hidden rounded-2xl border border-white/10 bg-panel p-3 max-md:col-span-12`}
+              key={item.title}
+            >
+              <AssetPlaceholder
+                label={`${String(index + 1).padStart(2, "0")} · ${item.type}`}
+                path={item.image}
+              />
+              <figcaption className="p-4">
+                <h3 className="text-xl">{item.title}</h3>
+                <p className="text-sm text-muted">{item.note}</p>
+                {!item.prototypeUrl && (
+                  <span className="font-mono text-[10px] text-accent">
+                    Prototype link needed
+                  </span>
+                )}
+              </figcaption>
+            </figure>
+          ))}
+          {designWork.length % 2 !== 0 && <DesignComingSoonCard />}
+        </div>
+      </section>
+
+      <StackSection />
+
+      <section
+        className="border-y border-white/10 bg-[#101016] py-24"
+        aria-labelledby="small-heading"
+      >
+        <div className={shell}>
+          <header className="mb-10">
+            <p className="eyebrow">Small Projects</p>
+            <h2 className="section-title" id="small-heading">
+              Compact builds, clear lessons.
+            </h2>
+          </header>
+          <div className="grid grid-cols-2 gap-5 max-md:grid-cols-1">
+            {smaller.map((project) => (
+              <div id={project.slug} key={project.slug}>
+                <ProjectCard project={project} compact />
+              </div>
+            ))}
+            {smaller.length % 2 !== 0 && <ProjectComingSoonCard />}
+          </div>
+        </div>
+      </section>
+
+      <section
+        className={`${shell} py-28`}
+        id="about"
+        aria-labelledby="about-heading"
+      >
+        <div className="overflow-hidden rounded-3xl border border-white/10 bg-panel">
+          <div className="flex items-center justify-between border-b border-white/10 px-6 py-4 font-mono text-xs text-muted">
+            <span>README.md</span>
+            <span>Preview</span>
+          </div>
+          <div className="grid grid-cols-[280px_1fr] gap-12 p-[clamp(28px,6vw,72px)] max-md:grid-cols-1">
+            <ProfilePortrait className="aspect-[4/5] w-full rounded-xl" />
+            <article className="readme">
+              <p className="eyebrow">About / Akina Rexzel Ann Alegre</p>
+              <h2 className="section-title" id="about-heading">
+                Build with purpose. Design for people.
+              </h2>
+              <p className="mt-4">
+                I’m Akina “Aki” Rexzel Ann Alegre, a BS Information Technology
+                student based in Bohol. My strongest work sits where product
+                thinking, system design, research, and implementation overlap.
+              </p>
+              <p>
+                Many of my projects begin with meaningful social challenges and
+                Sustainable Development Goals—especially healthcare access,
+                education, and tools that make complex workflows easier to
+                understand.
+              </p>
+              <h3>Current focus</h3>
+              <p className="mt-2 text-muted">
+                Full-stack applications, mobile development, databases,
+                healthcare technology, accessible interfaces, and the systems
+                connecting them.
+              </p>
+              <h3>Core toolkit</h3>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {[
+                  "Next.js",
+                  "TypeScript",
+                  "Flutter",
+                  "PostgreSQL",
+                  "Figma",
+                  "System Design",
+                ].map((item) => (
+                  <span className="tag" key={item}>
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="border-t border-white/10 bg-[#09090d] py-24"
+        id="contact"
+        aria-labelledby="contact-heading"
+      >
+        <div className={shell}>
+          <div className="rounded-2xl border border-white/10 bg-[#121219] font-mono shadow-2xl">
+            <div className="border-b border-white/10 px-5 py-3 text-xs text-muted">
+              terminal · contact
+            </div>
+            <div className="p-[clamp(25px,6vw,64px)]">
+              <p className="text-accent">$ contact --open</p>
+              <h2
+                className="my-5 font-sans text-[clamp(2.5rem,6vw,5.5rem)] leading-none tracking-[-.05em]"
+                id="contact-heading"
+              >
+                Let’s build something useful.
+              </h2>
+              <div className="mt-10 grid gap-3 text-sm">
+                <a
+                  className="terminal-link"
+                  href="mailto:akina.alegre@gmail.com"
+                >
+                  <span>contact --email</span>
+                  <strong>Email Akina</strong>
+                </a>
+                <a
+                  className="terminal-link"
+                  href="https://github.com/exzestential-crisis"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span>open github</span>
+                  <strong>GitHub</strong>
+                </a>
+                <span className="terminal-link opacity-65">
+                  <span>open linkedin</span>
+                  <strong>LinkedIn URL needed</strong>
+                </span>
+                <a className="terminal-link" href="/resume.pdf">
+                  <span>cat resume.pdf</span>
+                  <strong>View résumé</strong>
+                </a>
+              </div>
+            </div>
+          </div>
+          <footer className="flex justify-between gap-5 pt-8 text-xs text-muted max-sm:flex-col">
+            <span>© {new Date().getFullYear()} Akina Rexzel Ann Alegre</span>
+            <span>Designed and built with care.</span>
+          </footer>
+        </div>
+      </section>
+    </main>
+  );
+}

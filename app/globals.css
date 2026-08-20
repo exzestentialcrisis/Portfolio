@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0d0d12;
+  --color-panel: #15151d;
+  --color-soft: #20202b;
+  --color-ink: #f7f4f8;
+  --color-muted: #b5b0bd;
+  --color-accent: #ff8dc7;
+  --color-violet: #9c88ff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply m-0 bg-canvas text-ink antialiased;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  ::selection { background: #ff8dc7; color: #1a0e15; }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  :focus-visible {
+    scroll-margin: 6rem;
+  }
+
+  a {
+    @apply text-inherit no-underline;
+  }
+
+  button, a { -webkit-tap-highlight-color: transparent; }
+}
+
+@layer components {
+  .eyebrow { @apply mb-3 text-xs font-extrabold tracking-[0.16em] text-accent uppercase; }
+  .section-title { @apply m-0 text-[clamp(2.3rem,5vw,4.8rem)] leading-[0.95] font-bold tracking-[-0.055em]; }
+  .action-primary { @apply inline-flex min-h-11 items-center rounded-full bg-accent px-5 py-3 font-extrabold text-[#1a0e15] transition-colors hover:bg-[#ffabd6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent; }
+  .action-secondary { @apply inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 py-3 font-extrabold transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent; }
+  .research-card { @apply flex min-h-[360px] flex-col rounded-3xl border border-white/10 bg-panel p-[clamp(26px,4vw,44px)]; }
+  .research-card a { @apply font-bold text-accent; }
+  .tag { @apply rounded-full border border-white/10 px-3 py-1.5 text-sm text-muted; }
+  .readme p { @apply leading-relaxed text-muted; }
+  .readme h3 { @apply mt-8 border-b border-white/10 pb-2 text-xl; }
+  .terminal-link { @apply grid grid-cols-[1fr_1fr] gap-5 rounded-lg border border-white/10 px-5 py-4 transition-colors hover:border-accent max-sm:grid-cols-1; }
+  .terminal-link span { @apply text-muted; }
+  .terminal-link strong { @apply text-ink; }
+  .skip-link { @apply fixed top-3 left-3 z-[100] -translate-y-24 rounded bg-accent px-4 py-3 font-bold text-[#1a0e15] focus:translate-y-0; }
+}
+
+.innovation-grid {
+  background-color: #0d0d12;
+  background-image: linear-gradient(rgba(255,141,199,.04) 1px, transparent 1px), linear-gradient(90deg,rgba(255,141,199,.04) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.typing-line { display: inline-block; overflow: hidden; white-space: nowrap; max-width: 0; animation: type-focus 2.2s steps(48,end) .7s forwards; vertical-align: bottom; }
+.cursor-blink { animation: blink .9s step-end infinite; }
+.media-rail {
+  scrollbar-color: rgba(255, 141, 199, .48) rgba(255, 255, 255, .06);
+  scrollbar-width: thin;
+  overscroll-behavior-inline: contain;
+}
+.media-rail::-webkit-scrollbar { height: 8px; }
+.media-rail::-webkit-scrollbar-track { background: rgba(255, 255, 255, .06); border-radius: 999px; }
+.media-rail::-webkit-scrollbar-thumb { background: rgba(255, 141, 199, .48); border-radius: 999px; }
+.media-rail::-webkit-scrollbar-thumb:hover { background: rgba(255, 141, 199, .72); }
+@keyframes type-focus { to { max-width: 52ch; } }
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .typing-line { max-width: none; }
+}
