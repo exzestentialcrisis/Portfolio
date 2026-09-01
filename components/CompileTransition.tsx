@@ -41,7 +41,8 @@ export function CompileTransition({ projects }: { projects: Project[] }) {
       const section = sectionRef.current;
       if (!section) return;
       const sectionTop = window.scrollY + section.getBoundingClientRect().top;
-      if (window.scrollY >= sectionTop - 2) setHasReachedShowcase(true);
+      const mobileNavOffset = window.matchMedia("(max-width: 768px)").matches ? 96 : 2;
+      if (window.scrollY >= sectionTop - mobileNavOffset) setHasReachedShowcase(true);
     }
 
     detectSectionCrossing();
@@ -60,26 +61,67 @@ export function CompileTransition({ projects }: { projects: Project[] }) {
     const previousRootOverflow = root.style.overflow;
     const previousBodyOverflow = body.style.overflow;
     const previousScrollBehavior = root.style.scrollBehavior;
+    const previousBodyPosition = body.style.position;
+    const previousBodyTop = body.style.top;
+    const previousBodyLeft = body.style.left;
+    const previousBodyRight = body.style.right;
+    const previousBodyWidth = body.style.width;
     let scrollLocked = false;
+    let lockedScrollY = 0;
+    let snapFrame: number | null = null;
+
+    function preventTouchScroll(event: TouchEvent) {
+      event.preventDefault();
+    }
 
     function lockScroll() {
-      if (shouldReduceMotion) return;
+      if (shouldReduceMotion || scrollLocked) return;
       const section = sectionRef.current;
-      if (section) {
-        const sectionTop = window.scrollY + section.getBoundingClientRect().top;
-        root.style.scrollBehavior = "auto";
-        window.scrollTo(0, Math.round(sectionTop));
-      }
+      if (!section) return;
+
+      const sectionTop = Math.round(
+        window.scrollY + section.getBoundingClientRect().top,
+      );
+
+      lockedScrollY = sectionTop;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, sectionTop);
       root.style.overflow = "hidden";
       body.style.overflow = "hidden";
-      root.style.scrollBehavior = previousScrollBehavior;
+
+      if (window.matchMedia("(max-width: 1023px)").matches) {
+        body.style.position = "fixed";
+        body.style.top = `-${lockedScrollY}px`;
+        body.style.left = "0";
+        body.style.right = "0";
+        body.style.width = "100%";
+        document.addEventListener("touchmove", preventTouchScroll, { passive: false });
+      }
+
       scrollLocked = true;
+      snapFrame = window.requestAnimationFrame(() => {
+        window.scrollTo(0, sectionTop);
+        snapFrame = null;
+      });
     }
 
     function unlockScroll() {
       if (!scrollLocked) return;
+      if (snapFrame !== null) {
+        window.cancelAnimationFrame(snapFrame);
+        snapFrame = null;
+      }
+      document.removeEventListener("touchmove", preventTouchScroll);
+      root.style.scrollBehavior = "auto";
       root.style.overflow = previousRootOverflow;
       body.style.overflow = previousBodyOverflow;
+      body.style.position = previousBodyPosition;
+      body.style.top = previousBodyTop;
+      body.style.left = previousBodyLeft;
+      body.style.right = previousBodyRight;
+      body.style.width = previousBodyWidth;
+      window.scrollTo(0, lockedScrollY);
+      root.style.scrollBehavior = previousScrollBehavior;
       scrollLocked = false;
     }
 
@@ -125,11 +167,11 @@ export function CompileTransition({ projects }: { projects: Project[] }) {
   return (
     <section
       aria-label="Software Projects"
-      className="relative h-screen snap-start overflow-hidden bg-canvas"
+      className="relative h-screen snap-start overflow-hidden bg-canvas max-lg:h-auto max-lg:min-h-[100svh] max-lg:overflow-visible"
       id="software"
       ref={sectionRef}
     >
-      <div className="relative h-full overflow-hidden">
+      <div className="relative h-full overflow-hidden max-lg:h-auto max-lg:min-h-[100svh] max-lg:overflow-visible">
         <motion.div
           animate={{ opacity: isTransitioning ? 0 : 1 }}
           aria-hidden={isTransitioning}
@@ -142,7 +184,7 @@ export function CompileTransition({ projects }: { projects: Project[] }) {
         <motion.div
           animate={{ opacity: isTransitioning ? 1 : 0 }}
           aria-hidden={!isTransitioning}
-          className="absolute inset-0 z-20"
+          className="absolute inset-0 z-20 max-lg:relative max-lg:inset-auto"
           style={{ pointerEvents: isTransitioning ? "auto" : "none" }}
           transition={{ duration: transitionSeconds, ease: "easeInOut" }}
         >

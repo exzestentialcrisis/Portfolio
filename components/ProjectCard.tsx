@@ -40,9 +40,9 @@ export function ProjectCard({
         prominent
           ? "min-h-[360px]"
           : compact
-            ? "min-h-[280px]"
+            ? "min-h-[280px] max-sm:min-h-0"
             : "min-h-[300px] max-md:min-h-[200px]"
-      } h-full flex-col justify-between rounded-3xl border border-white/10 bg-panel p-6 transition duration-200 hover:-translate-y-1 hover:border-accent/45 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent`}
+      } h-full min-w-0 flex-col justify-between rounded-3xl border border-white/10 bg-panel p-6 transition duration-200 hover:-translate-y-1 hover:border-accent/45 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent max-sm:p-5`}
       href={cardHref}
       rel={linksDirectlyToRepository ? "noreferrer" : undefined}
       target={linksDirectlyToRepository ? "_blank" : undefined}
@@ -88,14 +88,14 @@ export function ProjectCard({
             {project.accent}
           </div>
 
-          <div className="flex flex-col justify-start">
+          <div className="min-w-0 flex flex-col justify-start">
             <p className={eyebrow}>{project.category}</p>
             <h3
               className={`${
                 prominent
                   ? "text-[clamp(2rem,4vw,3.4rem)]"
                   : "text-[1.7rem]"
-              } leading-tight font-bold`}
+              } break-words leading-tight font-bold max-sm:text-[1.5rem]`}
             >
               {project.title}
             </h3>

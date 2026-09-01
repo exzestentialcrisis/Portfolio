@@ -61,7 +61,7 @@ function ProjectMediaCard({ item }: { item: ProjectMediaItem }) {
       className={`media-rail-card shrink-0 snap-start ${width}`}
     >
       <div
-        className={`relative h-[500px] max-md:h-[380px] overflow-hidden bg-[#101016] shadow-2xl shadow-black/40 ${deviceFrame}`}
+        className={`relative h-[500px] max-[768px]:h-[min(380px,62svh)] max-sm:h-[min(330px,58svh)] overflow-hidden bg-[#101016] shadow-2xl shadow-black/40 ${deviceFrame}`}
       >
         {item.type === "video" && item.src ? (
           <video
@@ -214,6 +214,7 @@ export function ProjectMediaShowcase({
 
     if (
       !rail ||
+      window.matchMedia("(pointer: coarse)").matches ||
       Math.abs(event.deltaX) >= Math.abs(event.deltaY)
     ) {
       return;
@@ -276,7 +277,7 @@ export function ProjectMediaShowcase({
         </div>
 
         <div
-          className="media-rail flex items-start snap-x snap-proximity gap-6 overflow-x-auto pb-2 max-md:gap-4"
+          className="media-rail flex touch-pan-x items-start snap-x snap-proximity gap-6 overflow-x-auto pb-2 max-md:gap-4"
           id={railId}
           onWheel={handleWheel}
           ref={railRef}

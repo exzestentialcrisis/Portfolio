@@ -75,6 +75,22 @@
 @keyframes type-focus { to { max-width: 52ch; } }
 @keyframes blink { 50% { opacity: 0; } }
 
+@media (max-width: 768px) {
+  html {
+    scroll-snap-type: none;
+    scroll-padding-top: 5.5rem;
+  }
+  section[id] { scroll-margin-top: 5.5rem; }
+  .typing-line {
+    display: inline;
+    overflow: visible;
+    white-space: normal;
+    max-width: none;
+    animation: none;
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

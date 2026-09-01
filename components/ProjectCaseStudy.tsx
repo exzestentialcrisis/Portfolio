@@ -56,14 +56,14 @@ function SectionIntro({
   copy?: string;
 }) {
   return (
-    <header className="grid grid-cols-[130px_1fr] gap-8 max-md:grid-cols-1 max-md:gap-2">
+    <header className="grid grid-cols-[130px_1fr] gap-8 max-md:grid-cols-1 max-md:gap-2 max-sm:min-w-0">
       <p className={`${eyebrow} pt-2`}>
         {index} / {label}
       </p>
       <div>
         <h2 className={`${sectionTitle} m-0 max-w-[940px]`}>{title}</h2>
         {copy && (
-          <p className="mt-6 max-w-[72ch] text-lg leading-relaxed text-muted">
+          <p className="mt-6 max-w-[72ch] text-lg leading-relaxed text-muted max-sm:text-base">
             {copy}
           </p>
         )}
@@ -130,7 +130,7 @@ function ScreenshotFrame({
 function HeroVisual({ project }: { project: Project }) {
   if (project.showcase?.visuals.length) {
     return (
-      <div className="relative flex min-h-[520px] items-center justify-center gap-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#101016] p-[clamp(24px,5vw,72px)] max-md:min-h-[420px] max-sm:flex-col">
+      <div className="relative flex min-h-[520px] min-w-0 items-center justify-center gap-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#101016] p-[clamp(24px,5vw,72px)] max-md:min-h-0 max-md:flex-wrap max-sm:flex-row max-sm:gap-2 max-sm:p-4">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(255,141,199,.13),transparent_34%),linear-gradient(rgba(255,255,255,.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.025)_1px,transparent_1px)] bg-[size:auto,44px_44px,44px_44px]" />
         {project.showcase.visuals.map((visual, index) => (
           <DeviceFrame
@@ -167,8 +167,8 @@ function EditorialBlock({
     <article
       className={
         tone === "accent"
-          ? "rounded-[28px] bg-accent p-[clamp(28px,5vw,56px)] text-[#1a0e15]"
-          : "rounded-[28px] border border-white/10 bg-panel p-[clamp(28px,5vw,56px)]"
+          ? "rounded-[28px] bg-accent p-[clamp(28px,5vw,56px)] text-[#1a0e15] max-sm:p-5"
+          : "rounded-[28px] border border-white/10 bg-panel p-[clamp(28px,5vw,56px)] max-sm:p-5"
       }
     >
       <p
@@ -176,7 +176,7 @@ function EditorialBlock({
       >
         {section.label}
       </p>
-      <h2 className="my-5 max-w-[950px] text-[clamp(1.75rem,3vw,3rem)] leading-[1.02] font-bold tracking-[-0.05em]">
+      <h2 className="my-5 max-w-[950px] break-words text-[clamp(1.75rem,3vw,3rem)] leading-[1.02] font-bold tracking-[-0.05em] max-sm:text-[1.55rem]">
         {section.title}
       </h2>
       {section.body && (
@@ -329,13 +329,13 @@ export function ProjectCaseStudy({
               {projectTypeLabel}
             </span>
           </div>
-          <h1 className="m-0 text-[clamp(3.25rem,7vw,6.5rem)] leading-[0.86] font-bold tracking-[-0.075em]">
+          <h1 className="m-0 break-words text-[clamp(3.25rem,7vw,6.5rem)] leading-[0.86] font-bold tracking-[-0.075em] max-sm:text-[2.65rem] max-sm:leading-[.92] max-sm:tracking-[-.055em]">
             {project.title}
           </h1>
-          <p className="mt-8 max-w-[850px] text-[clamp(1.5rem,3vw,2.5rem)] leading-[1.12] font-semibold tracking-[-0.035em]">
+          <p className="mt-8 max-w-[850px] text-[clamp(1.5rem,3vw,2.5rem)] leading-[1.12] font-semibold tracking-[-0.035em] max-sm:text-xl">
             {project.showcase?.headline ?? project.summary}
           </p>
-          <p className="mt-6 max-w-[720px] text-lg leading-relaxed text-muted">
+          <p className="mt-6 max-w-[720px] text-lg leading-relaxed text-muted max-sm:text-base">
             {project.description}
           </p>
 
@@ -372,7 +372,7 @@ export function ProjectCaseStudy({
           )}
 
           {Boolean(project.links?.length) && (
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-9 flex flex-wrap gap-3 max-sm:[&>*]:w-full max-sm:[&>*]:justify-center">
               {primaryLink && <ProjectLink link={primaryLink} primary />}
               {secondaryLinks.map((link) => (
                 <ProjectLink key={link.href} link={link} />
@@ -460,13 +460,13 @@ export function ProjectCaseStudy({
             title="From interface to system."
           />
           <div className="mt-14 grid grid-cols-[1.2fr_.8fr] gap-6 max-md:grid-cols-1">
-            <article className="rounded-[28px] border border-white/10 bg-panel p-[clamp(28px,5vw,64px)]">
+            <article className="rounded-[28px] border border-white/10 bg-panel p-[clamp(28px,5vw,64px)] max-sm:p-5">
               <p className={eyebrow}>Architecture</p>
               <p className="m-0 text-[clamp(1.35rem,2.5vw,2.2rem)] leading-snug tracking-[-0.025em]">
                 {project.caseStudy.architecture}
               </p>
             </article>
-            <aside className="rounded-[28px] border border-white/10 bg-[#101016] p-[clamp(28px,5vw,48px)]">
+            <aside className="rounded-[28px] border border-white/10 bg-[#101016] p-[clamp(28px,5vw,48px)] max-sm:p-5">
               <p className={eyebrow}>System vocabulary</p>
               <div className="flex flex-wrap gap-2">
                 {project.tags.length ? (
@@ -512,7 +512,7 @@ export function ProjectCaseStudy({
               <div className="mt-14 flex flex-wrap gap-3">
                 {project.tags.map((item, index) => (
                   <div
-                    className="group min-w-[180px] flex-1 rounded-2xl border border-white/10 bg-panel p-5"
+                    className="group min-w-[180px] flex-1 rounded-2xl border border-white/10 bg-panel p-5 max-sm:min-w-0 max-sm:basis-full"
                     key={item}
                   >
                     <span className="font-mono text-[10px] text-white/30">
@@ -543,7 +543,7 @@ export function ProjectCaseStudy({
             <div className="mt-12 grid grid-cols-3 gap-5 max-lg:grid-cols-1">
               {project.evolution?.map((item) => (
                 <article
-                  className="flex min-h-[330px] flex-col rounded-[28px] border border-white/10 bg-panel p-7"
+                  className="flex min-h-[330px] flex-col rounded-[28px] border border-white/10 bg-panel p-7 max-sm:min-h-0 max-sm:p-5"
                   key={item.stage}
                 >
                   <div className="flex items-center justify-between">
@@ -593,7 +593,7 @@ export function ProjectCaseStudy({
             <ol className="mt-14 grid grid-cols-3 gap-5 max-lg:grid-cols-1">
               {challenges.map((item, index) => (
                 <li
-                  className="list-none rounded-[28px] border border-white/10 bg-panel p-7"
+                  className="list-none rounded-[28px] border border-white/10 bg-panel p-7 max-sm:p-5"
                   key={item}
                 >
                   <span className="font-mono text-sm text-accent">
@@ -618,7 +618,7 @@ export function ProjectCaseStudy({
           {(project.implementedFeatures || project.comingSoonFeatures) && (
             <div className="mt-14 grid grid-cols-2 gap-5 max-md:grid-cols-1">
               {project.implementedFeatures && (
-                <article className="rounded-[28px] border border-accent/25 bg-accent/[0.06] p-7">
+                <article className="rounded-[28px] border border-accent/25 bg-accent/[0.06] p-7 max-sm:p-5">
                   <p className={eyebrow}>Implemented</p>
                   <ul className="space-y-4 pl-5 text-muted">
                     {project.implementedFeatures.map((item) => (
@@ -628,7 +628,7 @@ export function ProjectCaseStudy({
                 </article>
               )}
               {project.comingSoonFeatures && (
-                <article className="rounded-[28px] border border-dashed border-white/20 p-7">
+                <article className="rounded-[28px] border border-dashed border-white/20 p-7 max-sm:p-5">
                   <p className={`${eyebrow} text-muted`}>Not yet complete</p>
                   <ul className="space-y-4 pl-5 text-muted">
                     {project.comingSoonFeatures.map((item) => (
@@ -648,7 +648,7 @@ export function ProjectCaseStudy({
         <div className={shell}>
           <p className={eyebrow}>{continueIndex} / Continue exploring</p>
           {project.relatedProject && (
-            <div className="mb-6 grid grid-cols-[1fr_auto] items-end gap-8 rounded-[28px] border border-white/10 bg-panel p-7 max-md:grid-cols-1">
+            <div className="mb-6 grid grid-cols-[1fr_auto] items-end gap-8 rounded-[28px] border border-white/10 bg-panel p-7 max-md:grid-cols-1 max-sm:p-5">
               <div>
                 <p className="text-sm text-accent">Connected project</p>
                 <h2 className="my-3 text-3xl tracking-[-0.04em]">
@@ -659,7 +659,7 @@ export function ProjectCaseStudy({
                 </p>
               </div>
               <Link
-                className="action-secondary"
+                className="action-secondary max-sm:justify-center"
                 href={`/projects/${project.relatedProject.slug}`}
               >
                 View connection →
@@ -667,14 +667,14 @@ export function ProjectCaseStudy({
             </div>
           )}
           <Link
-            className="group block overflow-hidden rounded-[28px] border border-white/10 bg-panel p-[clamp(28px,7vw,80px)] transition-colors hover:border-accent/45 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            className="group block overflow-hidden rounded-[28px] border border-white/10 bg-panel p-[clamp(28px,7vw,80px)] transition-colors hover:border-accent/45 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent max-sm:p-5"
             href={`/projects/${nextProject.slug}`}
           >
             <span className="font-mono text-[11px] tracking-[0.18em] text-muted uppercase">
               Next project · {nextProject.category}
             </span>
-            <span className="mt-8 flex items-end justify-between gap-6">
-              <span className="text-[clamp(3.2rem,9vw,8rem)] leading-none font-bold tracking-[-0.07em]">
+            <span className="mt-8 flex items-end justify-between gap-6 max-sm:gap-3">
+              <span className="min-w-0 break-words text-[clamp(3.2rem,9vw,8rem)] leading-none font-bold tracking-[-0.07em] max-sm:text-[2.4rem] max-sm:tracking-[-.055em]">
                 {nextProject.title}
               </span>
               <span

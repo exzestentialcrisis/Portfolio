@@ -78,14 +78,14 @@ export function StackItem({ item }: { item: StackItemData }) {
   return (
     <li
       aria-label={`${item.name}, ${exploring ? "currently exploring" : "used"}`}
-      className={`group flex min-h-16 items-center gap-3 rounded-xl border px-4 py-3 outline-none transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-[0_10px_35px_rgba(255,141,199,.08)] focus-visible:-translate-y-0.5 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/35 ${exploring ? "border-dashed border-white/15 bg-transparent" : "border-white/10 bg-white/[.025]"}`}
+      className={`group flex min-h-16 items-center gap-3 rounded-xl border px-4 py-3 outline-none transition duration-200 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-[0_10px_35px_rgba(255,141,199,.08)] focus-visible:-translate-y-0.5 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/35 max-[768px]:min-h-24 max-[768px]:flex-col max-[768px]:items-start max-[768px]:gap-2 max-[768px]:px-3 max-[768px]:py-3 ${exploring ? "border-dashed border-white/15 bg-transparent" : "border-white/10 bg-white/[.025]"}`}
       tabIndex={0}
     >
       <Icon
         aria-hidden="true"
         className={`size-6 shrink-0 transition-colors ${exploring ? "text-muted group-hover:text-accent group-focus-visible:text-accent" : "text-ink group-hover:text-accent group-focus-visible:text-accent"}`}
       />
-      <span className="min-w-0 flex-1 text-sm font-bold leading-tight">
+      <span className="min-w-0 flex-1 break-words text-sm font-bold leading-tight max-[768px]:w-full max-[768px]:flex-none">
         {item.name}
       </span>
       <span
@@ -129,7 +129,7 @@ export function StackGroup({
             {exploring ? " · experimental dependencies" : ""} ]
           </h3>
         </div>
-        <ul className="m-0 grid list-none grid-cols-3 gap-3 p-0 max-lg:grid-cols-2 max-sm:grid-cols-1">
+        <ul className="m-0 grid list-none grid-cols-3 gap-3 p-0 max-lg:grid-cols-3 max-[600px]:grid-cols-2 max-[380px]:gap-2">
           {group.items.map((item) => (
             <StackItem item={item} key={item.name} />
           ))}
@@ -158,7 +158,7 @@ export function PackagePanel() {
           package.json
         </span>
       </div>
-      <div className="flex items-center justify-between border-b border-white/10 bg-[#101016] px-5 py-3 font-mono text-[10px] text-muted">
+      <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-[#101016] px-5 py-3 font-mono text-[10px] text-muted max-sm:flex-wrap">
         <span>
           portfolio <span className="px-1 text-white/25">/</span> package.json
         </span>

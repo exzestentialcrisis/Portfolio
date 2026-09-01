@@ -98,7 +98,7 @@ export function EditorHero() {
   const reduceMotion = useReducedMotion();
   return (
     <section
-      className="relative flex min-h-[100svh] snap-start items-start px-5 pt-20 pb-8 max-md:pt-6"
+      className="relative flex min-h-[100svh] snap-start items-start px-5 pt-20 pb-8 max-[768px]:px-3 max-[768px]:pt-20"
       id="top"
       aria-labelledby="intro-title"
     >
@@ -123,15 +123,15 @@ export function EditorHero() {
         <EditorTabs />
         <div className="grid min-h-[min(700px,calc(100svh-150px))] grid-cols-[230px_1fr] max-md:grid-cols-1">
           <ExplorerSidebar />
-          <div className="grid grid-cols-[1fr_270px] gap-8 overflow-hidden p-[clamp(24px,5vw,68px)] max-lg:grid-cols-1">
-            <div className="min-w-0 font-mono text-[clamp(.82rem,1.35vw,1.05rem)] leading-[1.85]">
+          <div className="grid grid-cols-[1fr_270px] gap-8 overflow-hidden p-[clamp(24px,5vw,68px)] max-lg:grid-cols-1 max-sm:p-4">
+            <div className="min-w-0 font-mono text-[clamp(.82rem,1.35vw,1.05rem)] leading-[1.85] max-sm:text-xs max-sm:leading-[1.9] [&>p]:break-words">
               <p className="text-muted">
-                <span className="mr-5 select-none text-white/20">01</span>
+                <span className="mr-5 select-none text-white/20 max-sm:mr-2">01</span>
                 <span className="text-[#c9a8ff]">const</span>{" "}
                 <span className="text-accent">akina</span> = &#123;
               </p>
               <p>
-                <span className="mr-5 select-none text-white/20">02</span>
+                <span className="mr-5 select-none text-white/20 max-sm:mr-2">02</span>
                 &nbsp;&nbsp;name:{" "}
                 <span className="text-[#ffd2e9]">
                   &quot;Akina Rexzel Ann Alegre&quot;
@@ -139,7 +139,7 @@ export function EditorHero() {
                 ,
               </p>
               <p>
-                <span className="mr-5 select-none text-white/20">03</span>
+                <span className="mr-5 select-none text-white/20 max-sm:mr-2">03</span>
                 &nbsp;&nbsp;role:{" "}
                 <span className="text-[#ffd2e9]">
                   &quot;Full-Stack Developer&quot;
@@ -147,7 +147,7 @@ export function EditorHero() {
                 ,
               </p>
               <p>
-                <span className="mr-5 select-none text-white/20">04</span>
+                <span className="mr-5 select-none text-white/20 max-sm:mr-2">04</span>
                 &nbsp;&nbsp;education:{" "}
                 <span className="text-[#ffd2e9]">
                   &quot;BS Information Technology Student&quot;
@@ -155,7 +155,7 @@ export function EditorHero() {
                 ,
               </p>
               <p>
-                <span className="mr-5 select-none text-white/20">05</span>
+                <span className="mr-5 select-none text-white/20 max-sm:mr-2">05</span>
                 &nbsp;&nbsp;focus:{" "}
                 <span
                   className={`text-[#ffd2e9] ${reduceMotion ? "" : "typing-line"}`}
@@ -164,7 +164,7 @@ export function EditorHero() {
                 </span>
               </p>
               <p>
-                <span className="mr-5 select-none text-white/20">06</span>
+                <span className="mr-5 select-none text-white/20 max-sm:mr-2">06</span>
                 &nbsp;&nbsp;interests: [
                 <span className="text-[#ffd2e9]">
                   &quot;Healthcare Technology&quot;
@@ -172,7 +172,7 @@ export function EditorHero() {
                 , <span className="text-[#ffd2e9]">&quot;Education&quot;</span>,
               </p>
               <p>
-                <span className="mr-5 select-none text-white/20">07</span>
+                <span className="mr-5 select-none text-white/20 max-sm:mr-2">07</span>
                 &nbsp;&nbsp;&nbsp;&nbsp;
                 <span className="text-[#ffd2e9]">
                   &quot;System Design&quot;
@@ -180,12 +180,12 @@ export function EditorHero() {
                 , <span className="text-[#ffd2e9]">&quot;UI/UX&quot;</span>],
               </p>
               <p>
-                <span className="mr-5 select-none text-white/20">08</span>
+                <span className="mr-5 select-none text-white/20 max-sm:mr-2">08</span>
                 &nbsp;&nbsp;currentProject:{" "}
                 <span className="text-[#ffd2e9]">&quot;Alera&quot;</span>
               </p>
               <p>
-                <span className="mr-5 select-none text-white/20">09</span>
+                <span className="mr-5 select-none text-white/20 max-sm:mr-2">09</span>
                 &#125;;
                 <span
                   className="ml-1 inline-block h-5 w-2 translate-y-1 bg-accent motion-safe:animate-pulse"
@@ -197,7 +197,7 @@ export function EditorHero() {
                 needs in healthcare, education, and everyday life, connecting
                 research, system thinking, code, and interface design.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3 font-sans text-sm font-bold">
+              <div className="mt-7 flex flex-wrap gap-3 font-sans text-sm font-bold max-sm:[&>*]:w-full max-sm:[&>*]:justify-center">
                 <Link className="action-primary" href="#software">
                   View projects{" "}
                   <span className="font-mono text-xs">· npm run portfolio</span>

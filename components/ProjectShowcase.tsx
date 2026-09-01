@@ -65,11 +65,11 @@ export function ProjectShowcase({
 
   return (
     <div
-      className="relative min-h-screen border-y border-white/10 bg-[#09090d]"
+      className="relative min-h-screen border-y border-white/10 bg-[#09090d] max-lg:min-h-[100svh]"
       aria-labelledby="software-heading"
     >
-      <div className="relative h-screen overflow-hidden">
-        <header className="pointer-events-none absolute top-10 left-0 z-30 flex w-full items-end justify-between px-[max(20px,6vw)] pt-7">
+      <div className="relative h-screen overflow-hidden max-lg:h-auto max-lg:min-h-[100svh] max-lg:overflow-visible">
+        <header className="pointer-events-none absolute top-10 left-0 z-30 flex w-full items-end justify-between px-[max(20px,6vw)] pt-7 max-lg:top-5 max-[768px]:top-16 max-sm:px-5">
           <div>
             <p className="eyebrow">Compiled output / 04 products</p>
             <h2 className="section-title" id="software-heading">
@@ -78,11 +78,11 @@ export function ProjectShowcase({
           </div>
         </header>
 
-        <div className="absolute inset-0" aria-live="polite">
+        <div className="absolute inset-0 max-lg:relative max-lg:inset-auto" aria-live="polite">
           <AnimatePresence initial={false} mode="wait">
             <motion.div
               animate={{ opacity: 1, x: 0 }}
-              className="absolute inset-0"
+              className="absolute inset-0 max-lg:relative max-lg:inset-auto"
               exit={{ opacity: 0, x: reduceMotion ? 0 : -48 }}
               initial={{ opacity: 0, x: reduceMotion ? 0 : 48 }}
               key={projects[activeIndex].slug}
@@ -127,7 +127,7 @@ export function ProjectShowcase({
           </span>
         </button>
 
-        <div className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/10 bg-black/65 px-4 py-3 backdrop-blur">
+        <div className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/10 bg-black/65 px-4 py-3 backdrop-blur max-lg:bottom-4">
           <button
             className="grid size-8 place-items-center rounded-full hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
             onClick={() => selectProject(activeIndex - 1)}

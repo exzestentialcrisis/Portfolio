@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CompileTransition } from "@/components/CompileTransition";
 import { EditorHero } from "@/components/EditorHero";
+import { MobileNavigation } from "@/components/MobileNavigation";
 import { ProfilePortrait } from "@/components/ProfilePortrait";
 import { ProjectCard } from "@/components/ProjectCard";
 import { StackSection } from "@/components/StackSection";
@@ -120,7 +121,7 @@ export default function Home() {
         Skip to main content
       </a>
       <nav
-        className="fixed top-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-6 rounded-full border border-white/10 bg-canvas/80 px-5 py-3 text-xs font-bold shadow-xl backdrop-blur max-md:hidden"
+        className="fixed top-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-6 rounded-full border border-white/10 bg-canvas/80 px-5 py-3 text-xs font-bold shadow-xl backdrop-blur max-[768px]:hidden"
         aria-label="Primary navigation"
       >
         <a href="#top">
@@ -132,6 +133,7 @@ export default function Home() {
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
+      <MobileNavigation />
       <EditorHero />
       <CompileTransition projects={software} />
 
@@ -156,7 +158,7 @@ export default function Home() {
             className="mb-5 grid grid-cols-[1.08fr_.92fr] overflow-hidden rounded-3xl border border-accent/30 bg-panel max-md:grid-cols-1"
             id="raidiology"
           >
-            <div className="p-[clamp(28px,5vw,64px)]">
+            <div className="p-[clamp(28px,5vw,64px)] max-sm:p-5">
               <div className="mb-6 flex flex-wrap gap-2">
                 {radiology.awardLabels?.map((award) => (
                   <span
@@ -170,7 +172,7 @@ export default function Home() {
               <p className="eyebrow">
                 Featured research board · proof of concept
               </p>
-              <h3 className="text-[clamp(3rem,7vw,6rem)] leading-[.9] font-bold tracking-[-.06em]">
+              <h3 className="text-[clamp(3rem,7vw,6rem)] leading-[.9] font-bold tracking-[-.06em] max-sm:text-[2.35rem] max-sm:tracking-[-.045em]">
                 {radiology.title}
               </h3>
               <p className="text-xl leading-relaxed">{radiology.summary}</p>
@@ -198,17 +200,17 @@ export default function Home() {
                 Open research project
               </Link>
             </div>
-            <div className="grid gap-3 bg-[#101018] p-5">
+            <div className="grid gap-3 bg-[#101018] p-5 max-sm:p-3">
               <AssetImage
                 alt="RAiDIOLOGY pitch deck"
-                className="min-h-[320px]"
+                className="min-h-[320px] max-sm:min-h-[220px]"
                 label="Pitch deck / workflow"
                 src="/projects/raidiology/Rai.jpg"
               />
 
               <AssetImage
                 alt="RAiDIOLOGY AI.DEAS for Impact Champion recognition"
-                className="min-h-[320px]"
+                className="min-h-[320px] max-sm:min-h-[220px]"
                 label="Award recognition"
                 src="/projects/raidiology/cropped-award.jpg"
               />
@@ -278,7 +280,7 @@ export default function Home() {
                 >
                   <AssetImage
                     alt={item.title}
-                    className="min-h-[300px] transition duration-300 group-hover:scale-[1.01]"
+                    className="min-h-[300px] transition duration-300 group-hover:scale-[1.01] max-sm:min-h-[210px]"
                     label={`${String(index + 1).padStart(2, "0")} · ${item.type}`}
                     src={item.image}
                   />
@@ -286,7 +288,7 @@ export default function Home() {
               ) : (
                 <AssetImage
                   alt={item.title}
-                  className="min-h-[300px]"
+                  className="min-h-[300px] max-sm:min-h-[210px]"
                   label={`${String(index + 1).padStart(2, "0")} · ${item.type}`}
                   src={item.image}
                 />
@@ -350,8 +352,8 @@ export default function Home() {
             <span>README.md</span>
             <span>Preview</span>
           </div>
-          <div className="grid grid-cols-[280px_1fr] gap-12 p-[clamp(28px,6vw,72px)] max-md:grid-cols-1">
-            <ProfilePortrait className="aspect-[4/5] w-full rounded-xl" />
+          <div className="grid grid-cols-[280px_1fr] gap-12 p-[clamp(28px,6vw,72px)] max-md:grid-cols-1 max-sm:gap-8 max-sm:p-5">
+            <ProfilePortrait className="aspect-[4/5] w-full rounded-xl max-md:mx-auto max-md:max-w-[320px]" />
             <article className="readme">
               <p className="eyebrow">About / Akina Rexzel Ann Alegre</p>
               <h2 className="section-title" id="about-heading">
