@@ -156,10 +156,10 @@ export function ProjectShowcase({
 
   return (
     <div
-      className="relative min-h-screen border-y border-white/10 bg-[#09090d] max-lg:min-h-[100svh]"
+      className="relative min-h-screen border-y border-white/10 bg-[#09090d] max-lg:min-h-[100svh] max-[768px]:min-h-[100dvh]"
       aria-labelledby="software-heading"
     >
-      <div className="relative h-screen overflow-hidden max-lg:h-auto max-lg:min-h-[100svh] max-lg:overflow-visible">
+      <div className="relative h-screen overflow-hidden max-lg:h-auto max-lg:min-h-[100svh] max-lg:overflow-visible max-[768px]:min-h-[100dvh]">
         <header className="pointer-events-none absolute top-10 left-0 z-30 flex w-full items-end justify-between px-[max(20px,6vw)] pt-7 max-lg:top-5 max-[768px]:top-16 max-sm:px-5">
           <div>
             <p className="eyebrow">Compiled output / 04 products</p>
@@ -222,7 +222,7 @@ export function ProjectShowcase({
           </span>
         </button>
 
-        <div className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/10 bg-black/65 px-4 py-3 backdrop-blur max-lg:bottom-4">
+        <div className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/10 bg-black/65 px-4 py-3 backdrop-blur max-lg:bottom-4 max-[768px]:bottom-[calc(1rem+env(safe-area-inset-bottom))]">
           <button
             className="grid size-8 place-items-center rounded-full hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
             onClick={() => selectProject(activeIndex - 1, 1)}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { ProfilePortrait } from "@/components/ProfilePortrait";
 
 const groups = [
@@ -33,6 +34,46 @@ const groups = [
     ],
   ],
 ] as const;
+
+const focusValue = '"Building software that solves real-world problems."';
+
+function MobileFocusTyping({ reduceMotion }: { reduceMotion: boolean }) {
+  const [visibleCharacters, setVisibleCharacters] = useState(
+    reduceMotion ? focusValue.length : 0,
+  );
+
+  useEffect(() => {
+    let interval: number | undefined;
+    const delay = window.setTimeout(() => {
+      if (reduceMotion) {
+        setVisibleCharacters(focusValue.length);
+        return;
+      }
+
+      setVisibleCharacters(0);
+      interval = window.setInterval(() => {
+        setVisibleCharacters((current) => {
+          if (current >= focusValue.length) {
+            if (interval !== undefined) window.clearInterval(interval);
+            return current;
+          }
+          return current + 1;
+        });
+      }, 2_200 / focusValue.length);
+    }, reduceMotion ? 0 : 700);
+
+    return () => {
+      window.clearTimeout(delay);
+      if (interval !== undefined) window.clearInterval(interval);
+    };
+  }, [reduceMotion]);
+
+  return (
+    <span className="hidden whitespace-normal break-words text-[#ffd2e9] max-[768px]:inline">
+      {focusValue.slice(0, visibleCharacters)}
+    </span>
+  );
+}
 
 export function EditorTabs() {
   const tabs = [
@@ -157,11 +198,12 @@ export function EditorHero() {
               <p>
                 <span className="mr-5 select-none text-white/20 max-sm:mr-2">05</span>
                 &nbsp;&nbsp;focus:{" "}
-                <span
-                  className={`text-[#ffd2e9] ${reduceMotion ? "" : "typing-line"}`}
-                >
-                  &quot;Building software that solves real-world problems.&quot;
+                <span className="max-[768px]:hidden">
+                  <span className={`text-[#ffd2e9] ${reduceMotion ? "" : "typing-line"}`}>
+                    {focusValue}
+                  </span>
                 </span>
+                <MobileFocusTyping reduceMotion={Boolean(reduceMotion)} />
               </p>
               <p>
                 <span className="mr-5 select-none text-white/20 max-sm:mr-2">06</span>
