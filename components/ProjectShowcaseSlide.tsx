@@ -4,6 +4,11 @@ import type { Project } from "@/data/projects";
 
 export function ProjectShowcaseSlide({ project, index, total }: { project: Project; index: number; total: number }) {
   if (!project.showcase) return null;
+  const visuals = project.showcase.visuals;
+  const browserVisuals = visuals.filter((visual) => visual.device === "browser" || visual.device === "laptop");
+  const hasMultipleBrowsers = browserVisuals.length > 1;
+  const mobileVisualCount = visuals.length - Math.max(0, browserVisuals.length - 1);
+  const firstBrowserIndex = visuals.findIndex((visual) => visual.device === "browser" || visual.device === "laptop");
   return (
     <article className="relative flex h-screen w-full shrink-0 items-center overflow-hidden px-[max(24px,6vw)] pt-28 pb-20 max-lg:h-auto max-lg:min-h-[100svh] max-lg:overflow-visible max-lg:px-5 max-lg:pt-32 max-lg:pb-28">
       <span className="pointer-events-none absolute top-[11%] right-[2%] whitespace-nowrap text-[clamp(3.5rem,10vw,10rem)] leading-none font-black tracking-[-0.07em] text-white/[0.025] uppercase max-lg:inset-x-0 max-lg:overflow-hidden" aria-hidden="true">{project.showcase.backgroundLabel}</span>
@@ -16,8 +21,17 @@ export function ProjectShowcaseSlide({ project, index, total }: { project: Proje
           <div className="my-6 flex flex-wrap gap-2"><span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1.5 text-xs font-black tracking-[0.08em] text-accent uppercase">{project.statusLabel}</span>{project.tags.slice(0, 4).map((tag) => <span className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-muted" key={tag}>{tag}</span>)}</div>
           <div className="flex flex-wrap gap-3 max-sm:[&>*]:justify-center"><Link className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 py-3 font-extrabold text-canvas transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent max-sm:flex-1" href={`/projects/${project.slug}`}>View project <span className="ml-2" aria-hidden="true">↗</span></Link>{project.links?.slice(0, 2).map((link) => <a className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 py-3 font-bold hover:border-accent max-sm:flex-1" href={link.href} target="_blank" rel="noreferrer" key={link.href}>{link.kind === "repository" ? "GitHub" : link.label} ↗</a>)}</div>
         </div>
-        <div className="flex min-h-[460px] min-w-0 items-center justify-center gap-4 max-lg:min-h-0 max-lg:flex-wrap max-lg:items-end max-sm:gap-2" aria-label={`${project.title} interface previews`}>
-          {project.showcase.visuals.map((visual, visualIndex) => <DeviceFrame {...visual} key={visual.placeholder} priority={index === 0 && visualIndex === 0} />)}
+        <div className={`flex min-h-[460px] min-w-0 items-center justify-center gap-4 max-lg:min-h-0 max-lg:flex-wrap max-lg:items-end max-[768px]:h-[280px] max-[768px]:flex-nowrap max-[768px]:items-center max-[480px]:h-[260px] max-sm:gap-2 ${hasMultipleBrowsers ? "max-[768px]:flex-col" : "max-[768px]:flex-row"}`} aria-label={`${project.title} interface previews`}>
+          {visuals.map((visual, visualIndex) => {
+            const isBrowserVisual = visual.device === "browser" || visual.device === "laptop";
+            const hideExtraBrowserOnMobile = hasMultipleBrowsers && isBrowserVisual && visualIndex !== firstBrowserIndex;
+
+            return (
+              <div className={hideExtraBrowserOnMobile ? "contents max-[768px]:hidden" : "contents"} key={visual.placeholder}>
+                <DeviceFrame {...visual} compactMobile compactMobileMultiple={mobileVisualCount > 1} priority={index === 0 && visualIndex === 0} />
+              </div>
+            );
+          })}
         </div>
       </div>
     </article>
