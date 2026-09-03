@@ -342,59 +342,85 @@ export default function Home() {
         </div>
       </section>
 
-      <section
-        className={`${shell} py-28`}
-        id="about"
-        aria-labelledby="about-heading"
-      >
-        <div className="overflow-hidden rounded-3xl border border-white/10 bg-panel">
-          <div className="flex items-center justify-between border-b border-white/10 px-6 py-4 font-mono text-xs text-muted">
-            <span>README.md</span>
-            <span>Preview</span>
-          </div>
-          <div className="grid grid-cols-[280px_1fr] gap-12 p-[clamp(28px,6vw,72px)] max-md:grid-cols-1 max-sm:gap-8 max-sm:p-5">
-            <ProfilePortrait className="aspect-[4/5] w-full rounded-xl max-md:mx-auto max-md:max-w-[320px]" />
-            <article className="readme">
-              <p className="eyebrow">About / Akina Rexzel Ann Alegre</p>
-              <h2 className="section-title" id="about-heading">
-                Build with purpose. Design for people.
-              </h2>
-              <p className="mt-4">
-                I’m Akina “Aki” Rexzel Ann Alegre, a BS Information Technology
-                student based in Bohol. My strongest work sits where product
-                thinking, system design, research, and implementation overlap.
-              </p>
-              <p>
-                Many of my projects begin with meaningful social challenges and
-                Sustainable Development Goals—especially healthcare access,
-                education, and tools that make complex workflows easier to
-                understand.
-              </p>
-              <h3>Current focus</h3>
-              <p className="mt-2 text-muted">
-                Full-stack applications, mobile development, databases,
-                healthcare technology, accessible interfaces, and the systems
-                connecting them.
-              </p>
-              <h3>Core toolkit</h3>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {[
-                  "Next.js",
-                  "TypeScript",
-                  "Flutter",
-                  "PostgreSQL",
-                  "Figma",
-                  "System Design",
-                ].map((item) => (
-                  <span className="tag" key={item}>
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </article>
-          </div>
+<section
+  className={`${shell} py-28`}
+  id="about"
+  aria-labelledby="about-heading"
+>
+  <div className="overflow-hidden rounded-3xl border border-white/10 bg-panel">
+    <div className="flex items-center justify-between border-b border-white/10 px-6 py-4 font-mono text-xs text-muted">
+      <span>README.md</span>
+      <span>Preview</span>
+    </div>
+
+    <div className="grid grid-cols-[280px_1fr] gap-12 p-[clamp(28px,6vw,72px)] max-md:grid-cols-1 max-sm:gap-8 max-sm:p-5">
+      <ProfilePortrait className="aspect-[4/5] w-full rounded-xl max-md:mx-auto max-md:max-w-[320px]" />
+
+      <article className="readme">
+        <p className="eyebrow">About / Akina Rexzel Ann Alegre</p>
+
+        <h2 className="section-title" id="about-heading">
+          Figuring things out by building them.
+        </h2>
+
+        <p className="mt-4">
+          I&apos;m Aki, an IT student and full-stack developer who likes
+          figuring out how things work by building them.
+        </p>
+
+        <p>
+          My work spans web and mobile development, backend systems, UI/UX, and
+          increasingly, connected health technologies. I&apos;ve worked on
+          everything from patient and appointment platforms to administrative
+          dashboards, interactive web applications, and smartwatch-assisted
+          health monitoring systems that connect wearable sensors, mobile
+          devices, APIs, and databases.
+        </p>
+
+        <p>
+          I enjoy projects where I can think beyond a single screen or feature
+          and understand how the entire system fits together—from the interface
+          someone interacts with to the data, logic, and infrastructure working
+          underneath it.
+        </p>
+
+        <div className="my-2 rounded-2xl border border-accent/20 bg-accent/[0.05] p-3">
+          <p className="m-0 leading-relaxed text-ink">
+            I&apos;m especially drawn to problems that push me into unfamiliar
+            territory. A lot of what I know came from having an idea, realizing
+            I had absolutely no idea how to build half of it, and then figuring
+            it out anyway.
+          </p>
         </div>
-      </section>
+
+        <h3>Current focus</h3>
+
+        <p className="mt-2 text-muted">
+          Full-stack applications, mobile development, backend systems,
+          databases, healthcare technology, connected devices, accessible
+          interfaces, and the systems connecting them.
+        </p>
+
+        <h3>Core toolkit</h3>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {[
+            "Next.js",
+            "TypeScript",
+            "Flutter",
+            "PostgreSQL",
+            "Figma",
+            "System Design",
+          ].map((item) => (
+            <span className="tag" key={item}>
+              {item}
+            </span>
+          ))}
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
       <section
         className="border-t border-white/10 bg-[#09090d] py-24"
@@ -424,7 +450,7 @@ export default function Home() {
                 </a>
                 <a
                   className="terminal-link"
-                  href="https://github.com/exzestential-crisis"
+                  href="https://github.com/exzestentialcrisis"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -433,7 +459,7 @@ export default function Home() {
                 </a>
                 <span className="terminal-link opacity-65">
                   <span>open linkedin</span>
-                  <strong>LinkedIn URL needed</strong>
+                  <strong>LinkedIn unavailable</strong>
                 </span>
                   <a 
                     className="terminal-link"
