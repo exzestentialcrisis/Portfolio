@@ -1,0 +1,7 @@
+# M1A gallery foundations
+
+The existing IDE, project routes and other rooms remain unchanged. The software room has three static exhibits in reading order Alera, Bohol Vintage Cars, FlashBack. On desktop Alera is centered and the supporting exhibits are staggered; on mobile the same DOM order stacks vertically. Existing non-exhibited software has direct archive links.
+
+Tokens reuse the canvas, panel, ink, muted, accent and violet palette. Plaques are HTML, links have visible focus and 44px minimum height. The terminal and light sweep are decorative, one-shot viewport effects; no timers gate content, no scroll locking, no autoplay. Reduced motion gets the static presentation. The watch and lettered deck are decorative geometry, not fabricated product screenshots. Existing caregiver, customer website and FlashBack dashboard images are used. No verified watch screenshot exists in the inspected assets.
+
+Manual regression checklist (not executed by GitHub CI): at 320, 768, 1024 and 1440px, verify no horizontal overflow, readable plaques and uncut screenshots; keyboard Tab/Enter through each CTA and archive link; deep link #software and each project route; scroll past the terminal quickly and backwards; repeat with reduced motion and JavaScript disabled; check contrast and focus, and confirm other rooms unchanged. CI covers lint, type generation, TypeScript and production build, not browser behavior.
