@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CompileTransition } from "@/components/CompileTransition";
+import { ExhibitionGallery } from "@/components/ExhibitionGallery";
 import { EditorHero } from "@/components/EditorHero";
 import { MobileNavigation } from "@/components/MobileNavigation";
 import { ProfilePortrait } from "@/components/ProfilePortrait";
@@ -135,7 +136,9 @@ export default function Home() {
       </nav>
       <MobileNavigation />
       <EditorHero />
-      <CompileTransition projects={software} />
+      <CompileTransition>
+        <ExhibitionGallery projects={software} />
+      </CompileTransition>
 
       <section
         className="innovation-grid snap-start border-b border-white/10 py-28"
