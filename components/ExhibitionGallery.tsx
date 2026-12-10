@@ -15,6 +15,9 @@ function ExhibitDisplay({ exhibit, project }: { exhibit: Exhibit; project: Proje
     <article className={`gallery-exhibit gallery-exhibit--${exhibit.position}`} id={project.slug}>
       <figure className={`gallery-object gallery-object--${exhibit.form}`}>
         <div className="gallery-object-light" aria-hidden="true" />
+        <div className="gallery-contact" aria-hidden="true" />
+        <div className="gallery-pedestal" aria-hidden="true"><span>{exhibit.number}</span></div>
+        <div className="gallery-installation">
         <div className="gallery-device">
           <div className="gallery-screen">
             <Image src={exhibit.image} alt={exhibit.alt} fill sizes="(max-width: 767px) 75vw, 30vw" className="object-contain" />
@@ -22,7 +25,7 @@ function ExhibitDisplay({ exhibit, project }: { exhibit: Exhibit; project: Proje
         </div>
         {exhibit.form === "phone" && <div className="gallery-watch" aria-hidden="true"><span>•</span></div>}
         {exhibit.form === "deck" && <div className="gallery-deck" aria-hidden="true"><span /><span /><span>AB</span></div>}
-        <div className="gallery-pedestal" aria-hidden="true"><span>{exhibit.number}</span></div>
+        </div>
       </figure>
       <div className="gallery-plaque">
         <p className="gallery-index">EXHIBIT {exhibit.number} / {project.category}</p>
@@ -44,6 +47,15 @@ export function ExhibitionGallery({ projects }: { projects: Project[] }) {
         <p className="gallery-description">Three selected builds, each with a story behind the screen.</p>
       </header>
       <div className="gallery-exhibition">
+        <div className="gallery-world" aria-hidden="true">
+          <div className="gallery-floor" />
+          <div className="gallery-floor-edge" />
+          <div className="gallery-world-path" />
+          <div className="gallery-world-marker gallery-world-marker--a" />
+          <div className="gallery-world-marker gallery-world-marker--b" />
+          <div className="gallery-world-marker gallery-world-marker--c" />
+          <span className="gallery-world-caption">SECTOR 01 // SELECTED BUILDS</span>
+        </div>
         {exhibits.map(exhibit => {
           const project = projects.find(item => item.slug === exhibit.slug);
           return project ? <ExhibitDisplay key={exhibit.slug} exhibit={exhibit} project={project} /> : null;

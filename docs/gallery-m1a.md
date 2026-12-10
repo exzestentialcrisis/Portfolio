@@ -1,6 +1,6 @@
 # M1A gallery foundations
 
-The existing IDE, project routes and other rooms remain unchanged. The software room has three static exhibits in reading order Alera, Bohol Vintage Cars, FlashBack. On desktop Alera is centered and the supporting exhibits are staggered; on mobile the same DOM order stacks vertically. Existing non-exhibited software has direct archive links.
+The existing IDE, project routes and other rooms remain unchanged. The software room has three static exhibits in reading order Alera, Bohol Vintage Cars, FlashBack. Desktop uses a single projected tiled floor, directional edges, environmental markers, independently elevated extruded pedestals and perspective-rotated devices. Alera occupies the tall central installation, with Vintage Cars and FlashBack at different foreground depths. Plaques remain untransformed in DOM order. At 900px and below, the same exhibits stack naturally. This is a CSS diorama, not a navigable 3D scene. Existing non-exhibited software has direct archive links.
 
 Tokens reuse the canvas, panel, ink, muted, accent and violet palette. Plaques are HTML, links have visible focus and 44px minimum height. The terminal and light sweep are decorative, one-shot viewport effects; no timers gate content, no scroll locking, no autoplay. Reduced motion gets the static presentation. The watch and lettered deck are decorative geometry, not fabricated product screenshots. Existing caregiver, customer website and FlashBack dashboard images are used. No verified watch screenshot exists in the inspected assets.
 
